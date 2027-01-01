@@ -2135,16 +2135,16 @@
   }
 
   /* ════════════════════════════════════════════════════════════
-     카테고리별 색 (2027-01-02)
-     안내 지도의 네 묶음을 색으로 구분해요. 원색 대신 차분한
-     자연 색을 쓰고, 같은 묶음 안에서는 섹션마다 농도가 조금씩
-     달라지며 자연스럽게 이어져요.
-       1 배우기     살구·테라코타
-       2 세계 소식  바다 청록
-       3 여행·안전  벽돌빛 (긴급은 더 진하게)
-       4 함께하기   라벤더·자두
-     배경은 모두 연하게, 글자는 진하게 — 어느 섹션에서도
-     제목·설명이 또렷하게 보여요.
+     테마 섹션마다 색 구분 (2027-01-02)
+     묶음으로 비슷하게 칠하지 않고, 섹션 하나하나마다 제 색을
+     가져요. 원색 대신 차분한 자연 색으로, 이웃 섹션끼리 색이
+     겹치지 않게 번갈아 배치했어요.
+       단어 살구 · 뉴스 하늘 · 시간·날씨 남보라 · 환율 연둣빛
+       여행 모래 · 긴급 장미 · 배워요 민트 · 퀴즈 보라
+       신정 금빛 · 모모 분홍 · 주인장 청회색 · 소통 올리브
+       질문·답변 청록 · 채널 레몬 · 법적 돌빛
+     배경은 연하게, 글자는 진하게, 제목 칩은 그 섹션의 진한
+     색에 흰 글씨 — 어느 섹션에서도 또렷하게 보여요.
      ════════════════════════════════════════════════════════════ */
   :root{
     --ink:#26221f; --paper:#faf3e7;
@@ -2160,50 +2160,82 @@
   .scroll-progress,.momo-rainbow,.welcome-rainbow{
     background:linear-gradient(90deg,#c96a5e,#e0a458,#e8cf7a,#a9bd6d,#6fa8b8,#8b7ab5,#c97a9b)}
 
-  /* 상단 메뉴도 카테고리 색으로 */
-  .nav a.pill[href="#today"]{background:#fbe9da}
-  .nav a.pill[href="#today"]:hover{background:#f6d9c3}
-  .nav a.pill[href="#news"],.nav a.pill[href="#clocks"]{background:#e2eff1}
-  .nav a.pill[href="#news"]:hover,.nav a.pill[href="#clocks"]:hover{background:#cfe4e7}
-  .nav a.pill[href="#travel"]{background:#faeae3}
-  .nav a.pill[href="#travel"]:hover{background:#f4d9cd}
-  .nav a.pill[href="#ask"]{background:#ece3f5}
-  .nav a.pill[href="#ask"]:hover{background:#ddcfee}
-  .nav a.pill.sos{background:var(--cat-safe);color:#fff}
+  /* 섹션마다 제 색: 연한 배경 둘 + 진한 강조색 하나 */
+  #today   {--sec-bg1:#fbe7d3;--sec-bg2:#f6d7b8;--sec-accent:#9c4a1f}
+  #news    {--sec-bg1:#e1edfa;--sec-bg2:#cfe2f6;--sec-accent:#2e5a88}
+  #clocks  {--sec-bg1:#e8e4f7;--sec-bg2:#d7d0f0;--sec-accent:#4a4a8f}
+  #fx      {--sec-bg1:#e7f0d8;--sec-bg2:#d3e5bb;--sec-accent:#4c6b2f}
+  #travel  {--sec-bg1:#f8ecd0;--sec-bg2:#f0ddae;--sec-accent:#7d6420}
+  #sos     {--sec-bg1:#fbe3df;--sec-bg2:#f5ccc5;--sec-accent:#a03a30}
+  #learn   {--sec-bg1:#dff0e6;--sec-bg2:#c5e5d2;--sec-accent:#276b4e}
+  #quiz    {--sec-bg1:#eee6f8;--sec-bg2:#decff1;--sec-accent:#63457f}
+  #newyear {--sec-bg1:#fbeed3;--sec-bg2:#f5dda9;--sec-accent:#96600f}
+  #momo    {--sec-bg1:#fbe4ee;--sec-bg2:#f5c9dc;--sec-accent:#a83a68}
+  #owner   {--sec-bg1:#e3ebf2;--sec-bg2:#cbdbe7;--sec-accent:#46617a}
+  #ask     {--sec-bg1:#eef0dc;--sec-bg2:#dde2ba;--sec-accent:#5f6b2a}
+  #qa      {--sec-bg1:#dff1f4;--sec-bg2:#c3e3ea;--sec-accent:#1f6f8b}
+  #channels{--sec-bg1:#f8f2cf;--sec-bg2:#efe39f;--sec-accent:#6f620e}
+  #legal   {--sec-bg1:#efeae2;--sec-bg2:#e0d8ca;--sec-accent:#5c554b}
+  #today,#news,#clocks,#fx,#travel,#sos,#learn,#quiz,#newyear,
+  #momo,#owner,#ask,#qa,#channels,#legal{
+    background:linear-gradient(180deg,var(--sec-bg1),var(--sec-bg2));
+    border-top:6px solid var(--sec-accent)}
+  section[id] h2 .hl{background:var(--sec-accent);color:#fff}
+  #owner .owner-role{background:var(--sec-accent);color:#fff}
+  #owner .owner-name .en{color:var(--sec-accent);text-shadow:2px 2px 0 #fff}
+  #newyear .ny-big{color:var(--sec-accent)}
+
+  /* 상단 메뉴 알약도 그 섹션 색으로 */
+  .nav a.pill[href="#today"]{background:#fbe7d3;border-color:#9c4a1f}
+  .nav a.pill[href="#today"]:hover{background:#f6d7b8}
+  .nav a.pill[href="#news"]{background:#e1edfa;border-color:#2e5a88}
+  .nav a.pill[href="#news"]:hover{background:#cfe2f6}
+  .nav a.pill[href="#clocks"]{background:#e8e4f7;border-color:#4a4a8f}
+  .nav a.pill[href="#clocks"]:hover{background:#d7d0f0}
+  .nav a.pill[href="#travel"]{background:#f8ecd0;border-color:#7d6420}
+  .nav a.pill[href="#travel"]:hover{background:#f0ddae}
+  .nav a.pill[href="#ask"]{background:#eef0dc;border-color:#5f6b2a}
+  .nav a.pill[href="#ask"]:hover{background:#dde2ba}
+  .nav a.pill.sos{background:#a03a30;color:#fff;border-color:#a03a30}
   .nav a.pill.sos:hover{background:#8c2f27}
 
-  /* 안내 지도: 묶음마다 연한 배경 + 진한 번호 */
+  /* 안내 지도: 상자는 차분하게, 링크마다 갈 섹션의 색으로 */
   .contents{background:#fffaf2}
-  .cg{padding:18px 18px 16px;border:2.5px solid var(--ink)}
-  .cg1{background:linear-gradient(170deg,#fdf3ea,#fbe7d7);border-top:7px solid var(--cat-learn)}
-  .cg2{background:linear-gradient(170deg,#eff6f7,#e0edef);border-top:7px solid var(--cat-world)}
-  .cg3{background:linear-gradient(170deg,#fdf1ee,#f8e2de);border-top:7px solid var(--cat-safe)}
-  .cg4{background:linear-gradient(170deg,#f6f1fa,#ece3f5);border-top:7px solid var(--cat-together)}
-  .cg1 .cg-no{background:var(--cat-learn)} .cg2 .cg-no{background:var(--cat-world)}
-  .cg3 .cg-no{background:var(--cat-safe)} .cg4 .cg-no{background:var(--cat-together)}
+  .cg{padding:18px 18px 16px;border:2.5px solid var(--ink);background:#fff;
+    border-top:7px solid var(--ink)}
+  .cg .cg-no{background:var(--ink)}
   .cg p{color:#3d3833;opacity:1}
-  .cg-links a{background:#fff}
-  .cg1 .cg-links a{border-color:var(--cat-learn)} .cg1 .cg-links a:hover{background:#f6d9c3}
-  .cg2 .cg-links a{border-color:var(--cat-world)} .cg2 .cg-links a:hover{background:#cfe4e7}
-  .cg3 .cg-links a{border-color:var(--cat-safe)} .cg3 .cg-links a:hover{background:#f4d9cd}
-  .cg4 .cg-links a{border-color:var(--cat-together)} .cg4 .cg-links a:hover{background:#ddcfee}
-
-  /* 섹션 배경: 카테고리 안에서 농도가 조금씩 변해요 */
-  #today{background:linear-gradient(180deg,#fffaf4,#fdf1e7)}
-  #learn{background:linear-gradient(180deg,#fdf4ea,#fae9da)}
-  #quiz{background:linear-gradient(180deg,#fbf0e6,#f7e3d3)}
-  #newyear{background:linear-gradient(180deg,#fdf6ec,#fbeed9)}
-  #news{background:linear-gradient(180deg,#f2f8f8,#e6f1f2)}
-  #clocks{background:linear-gradient(180deg,#eef5f6,#e0edef)}
-  #fx{background:linear-gradient(180deg,#eff6f3,#e2efe9)}
-  #travel{background:linear-gradient(180deg,#fdf5f1,#faeae3)}
-  #sos{background:linear-gradient(180deg,#fcf0ee,#f8e2de)}
-  #momo{background:linear-gradient(180deg,#faf3f7,#f3e8f0)}
-  #owner{background:linear-gradient(180deg,#f8f4fb,#f0e9f7)}
-  #ask{background:linear-gradient(180deg,#f6f1fa,#ece3f5)}
-  #qa{background:linear-gradient(180deg,#faf7fc,#f2ecf8)}
-  #channels{background:linear-gradient(180deg,#f5f0fa,#eadff4)}
-  #legal{background:linear-gradient(180deg,#f7f5f2,#efece8)}
+  .cg-links a{color:var(--ink)}
+  .cg-links a[href="#today"]{background:#fbe7d3;border-color:#9c4a1f}
+  .cg-links a[href="#today"]:hover{background:#f6d7b8}
+  .cg-links a[href="#quiz"]{background:#eee6f8;border-color:#63457f}
+  .cg-links a[href="#quiz"]:hover{background:#decff1}
+  .cg-links a[href="#learn"]{background:#dff0e6;border-color:#276b4e}
+  .cg-links a[href="#learn"]:hover{background:#c5e5d2}
+  .cg-links a[href="#newyear"]{background:#fbeed3;border-color:#96600f}
+  .cg-links a[href="#newyear"]:hover{background:#f5dda9}
+  .cg-links a[href="#news"]{background:#e1edfa;border-color:#2e5a88}
+  .cg-links a[href="#news"]:hover{background:#cfe2f6}
+  .cg-links a[href="#clocks"]{background:#e8e4f7;border-color:#4a4a8f}
+  .cg-links a[href="#clocks"]:hover{background:#d7d0f0}
+  .cg-links a[href="#fx"]{background:#e7f0d8;border-color:#4c6b2f}
+  .cg-links a[href="#fx"]:hover{background:#d3e5bb}
+  .cg-links a[href="#travel"]{background:#f8ecd0;border-color:#7d6420}
+  .cg-links a[href="#travel"]:hover{background:#f0ddae}
+  .cg-links a[href="#sos"]{background:#fbe3df;border-color:#a03a30}
+  .cg-links a[href="#sos"]:hover{background:#f5ccc5}
+  .cg-links a[href="#momo"]{background:#fbe4ee;border-color:#a83a68}
+  .cg-links a[href="#momo"]:hover{background:#f5c9dc}
+  .cg-links a[href="#owner"]{background:#e3ebf2;border-color:#46617a}
+  .cg-links a[href="#owner"]:hover{background:#cbdbe7}
+  .cg-links a[href="#ask"]{background:#eef0dc;border-color:#5f6b2a}
+  .cg-links a[href="#ask"]:hover{background:#dde2ba}
+  .cg-links a[href="#qa"]{background:#dff1f4;border-color:#1f6f8b}
+  .cg-links a[href="#qa"]:hover{background:#c3e3ea}
+  .cg-links a[href="#channels"]{background:#f8f2cf;border-color:#6f620e}
+  .cg-links a[href="#channels"]:hover{background:#efe39f}
+  .cg-links a[href="#legal"]{background:#efeae2;border-color:#5c554b}
+  .cg-links a[href="#legal"]:hover{background:#e0d8ca}
 
   /* 모든 섹션 글자는 진하게 (연한 배경 위 흰 글씨 방지) */
   #today,#news,#clocks,#fx,#travel,#sos,#learn,#quiz,#newyear,
@@ -2211,19 +2243,10 @@
   section .sec-sub{color:#3d3833}
   #sos .sos-grid-head{color:var(--ink)}
   #sos .sos-grid-sub{color:#3d3833}
-  #clocks .wx-guide span{color:var(--ink);background:#fff;border-color:var(--cat-world)}
+  #clocks .wx-guide span{color:var(--ink);background:#fff;border-color:#4a4a8f}
   #clocks .wx-guide b{background:#f2c94c;color:var(--ink)}
   .news-card .nc-when{opacity:.85}
   .contents-title span{opacity:.85}
-
-  /* 제목 강조 칩도 카테고리 색으로 */
-  #today h2 .hl,#learn h2 .hl,#quiz h2 .hl,#newyear h2 .hl{
-    background:var(--cat-learn);color:#fff}
-  #news h2 .hl,#clocks h2 .hl,#fx h2 .hl{
-    background:var(--cat-world);color:#fff}
-  #travel h2 .hl,#sos h2 .hl{background:var(--cat-safe);color:#fff}
-  #momo h2 .hl,#owner h2 .hl,#ask h2 .hl,#qa h2 .hl,
-  #channels h2 .hl,#legal h2 .hl{background:var(--cat-together);color:#fff}
 
   /* 진한 띠·상자는 카테고리 진한 색으로 (검정 대신) */
   .phrase-bar{background:#7a3b22;box-shadow:4px 4px 0 #d99a6c}
@@ -2355,7 +2378,7 @@
 
 <nav class="contents" aria-label="홈페이지 안내 — 무엇을 찾으세요?">
   <div class="wrap">
-    <p class="contents-title">무엇을 찾으세요? <span>네 묶음으로 정리했어요. 눌러서 바로 가세요.</span></p>
+    <p class="contents-title">무엇을 찾으세요? <span>섹션마다 색이 달라요. 눌러서 바로 가세요.</span></p>
     <div class="contents-grid">
       <div class="cg cg1">
         <h3><span class="cg-no" aria-hidden="true">1</span>배우기</h3>
