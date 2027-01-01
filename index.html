@@ -2342,6 +2342,32 @@
     .legal-card.copyright .legal-body{overflow-y:auto;padding-right:10px;
       scrollbar-gutter:stable}
   }
+
+  /* ── 뉴스 달력 (단어 달력과 같은 자리·모양) + 시간·날씨 국기 ── */
+  .news-grid.swap{animation:swap .45s var(--spring)}
+  .clock{isolation:isolate;border-top:9px solid var(--flag-accent,#fff)}
+  .clock.seoul{border-top-color:var(--flag-accent,#cd2e3a)}
+  .flag-bg{position:absolute;right:-36px;top:46px;width:196px;aspect-ratio:3/2;
+    opacity:.23;transform:rotate(-8deg);pointer-events:none;z-index:0;
+    border-radius:6px;overflow:hidden}
+  .clock.seoul .flag-bg{opacity:.18}
+  .flag-bg svg,.flag-chip svg{width:100%;height:100%;display:block}
+  .clock>*:not(.flag-bg){position:relative;z-index:1}
+  .city-name-wrap{display:flex;align-items:center;gap:9px;min-width:0}
+  .flag-chip{display:inline-block;width:37px;height:25px;flex:none;overflow:hidden;
+    background:#fff;border:2.5px solid rgba(255,255,255,.92);
+    box-shadow:2.5px 2.5px 0 rgba(0,0,0,.45)}
+  .clock.seoul .flag-chip{border-color:var(--ink);box-shadow:2.5px 2.5px 0 var(--ink)}
+  .clock .time{text-shadow:2px 2px 0 rgba(0,0,0,.35)}
+  .clock.seoul .time{text-shadow:none}
+  .clock .diff{border-color:var(--flag-accent,currentColor)}
+  .clock .wx-metric,.clock .wx-day{background:rgba(8,16,18,.52)}
+  .clock.seoul .wx-metric{background:rgba(255,255,255,.5)}
+  .clock.seoul .wx-day{background:rgba(255,255,255,.4)}
+  @media (max-width:640px){
+    .flag-bg{width:158px;right:-42px;top:40px;opacity:.19}
+    .flag-chip{width:34px;height:23px}
+  }
 </style>
 </head>
 <body>
@@ -2503,12 +2529,31 @@
 <section class="news-sec" id="news">
   <div class="wrap">
     <div class="sec-head reveal"><h2>오늘의 <span class="hl">세계 뉴스</span></h2></div>
-    <p class="sec-sub reveal d1">일곱 나라 소식을 나라마다 하나씩, 쉽게 풀어 골랐어요. 자세히 보려면 카드 아래 <b>원문 보기</b>를 누르세요.</p>
-    <div class="news-date-bar reveal d1">
-      <span class="nd">2027년 1월 2일 토요일</span>
-      <span class="nh">7개국 뉴스 · 오늘 아침에 확인한 소식이에요</span>
+    <p class="sec-sub reveal d1">달력에서 <b>노란 날짜</b>를 누르면 그날 뉴스가 나와요. <b>1월 1일 뉴스</b>부터 시작해요. 자세히 보려면 카드 아래 <b>원문 보기</b>를 누르세요.</p>
+    <div class="word-tools reveal d1">
+      <div class="cal-box">
+        <div class="cal-head">
+          <button class="cal-nav" id="newsCalPrev" type="button" aria-label="이전 달 뉴스 달력 보기">←</button>
+          <span class="cal-title" id="newsCalTitle">2027년 1월</span>
+          <button class="cal-nav" id="newsCalNext" type="button" aria-label="다음 달 뉴스 달력 보기">→</button>
+        </div>
+        <div class="cal-week" aria-hidden="true"><span>일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span></div>
+        <div class="cal-grid" id="newsCalGrid" role="group" aria-label="뉴스 달력 — 노란 날짜를 누르면 그날 뉴스가 나와요"></div>
+        <p class="cal-note" id="newsCalNote">노란 날짜를 눌러 보세요. 그날의 뉴스가 아래에 나와요.</p>
+      </div>
+      <div class="word-side">
+        <span class="word-date-badge" id="newsDateBadge">오늘</span>
+        <div class="word-date-big" id="newsDateBig">2027년 1월 2일</div>
+        <p class="word-date-sub" id="newsDateSub">오늘의 <b>7개국 뉴스</b>예요. 나라마다 소식 하나씩, 쉽게 풀어 골랐어요.</p>
+        <div class="word-jump" id="newsJump" role="group" aria-label="뉴스 날짜 바로 이동"></div>
+        <p class="word-how"><b>이동하는 법:</b> 달력의 노란 날짜나 위 날짜 버튼을 누르세요. ← → 버튼으로 달을 바꿀 수 있어요.</p>
+      </div>
     </div>
-    <div class="news-grid">
+    <div class="news-date-bar reveal d1" id="newsDateBar">
+      <span class="nd" id="newsDateBarDate">2027년 1월 2일 토요일</span>
+      <span class="nh" id="newsDateBarHint">7개국 뉴스 · 오늘 아침에 확인한 소식이에요</span>
+    </div>
+    <div class="news-grid" id="newsGrid">
       <article class="news-card lead reveal" style="border-top:12px solid #b83a68">
         <div class="nc-top"><span class="nc-country" style="background:#b83a68">미국 · 영어</span><span class="nc-when">1월 3일 새 의회 출범</span></div>
         <h3>내일 미국 새 의회가 열려요. 민주당이 상·하원 모두 다수당이 돼요</h3>
@@ -2558,14 +2603,14 @@
         <div class="nc-src"><a href="#channels">모모 채널 보러 가기 →</a></div>
       </article>
     </div>
-    <p class="news-note reveal">이 소식은 <b>2027년 1월 2일 아침</b>에 확인했어요. 시간이 지나면 내용이 달라질 수 있으니, 최신 소식은 각 카드의 원문에서 확인해 주세요.</p>
+    <p class="news-note reveal" id="newsNote">이 소식은 <b>2027년 1월 2일 아침</b>에 확인했어요. 시간이 지나면 내용이 달라질 수 있으니, 최신 소식은 각 카드의 원문에서 확인해 주세요.</p>
   </div>
 </section>
 
 <section class="clocks-sec" id="clocks">
   <div class="wrap">
     <div class="sec-head reveal"><h2>7개국 <span class="hl">지금 시간·날씨</span></h2></div>
-    <p class="sec-sub reveal d1">서울 기준으로 일곱 나라 <b>수도</b>의 지금 시간과 날씨예요. 미국은 수도 워싱턴 D.C. 기준이에요.</p>
+    <p class="sec-sub reveal d1">서울 기준으로 일곱 나라 <b>수도</b>의 지금 시간과 날씨예요. 미국은 수도 워싱턴 D.C. 기준이에요. 카드마다 <b>배경 국기와 작은 국기</b>로 나라를 구분해 보세요.</p>
     <div class="wx-guide reveal d1" aria-label="날씨 카드 읽는 순서">
       <span><b>1</b> 지금 시간·날씨</span><span><b>2</b> 습도·비·눈</span><span><b>3</b> 바람·자외선</span><span><b>4</b> 3일 예보·준비 팁</span>
     </div>
@@ -3991,10 +4036,251 @@ function selectEntry(dateStr, scroll){
   }
 }
 /* 주소에 #today-2027-01-01 처럼 날짜가 있으면 그날 단어로 열어요 */
+var INITIAL_HASH = String(location.hash || "");
 (function initEntry(){
-  var m = String(location.hash || "").match(/^#today-(\d{4}-\d{2}-\d{2})$/);
+  var m = INITIAL_HASH.match(/^#today-(\d{4}-\d{2}-\d{2})$/);
   var start = (m && entryByDate(m[1])) ? m[1] : WORD_ARCHIVE[0].date;
   selectEntry(start, false);
+})();
+
+/* ── 날짜별 세계 뉴스 + 달력 (단어 달력과 같은 자리·같은 방식) ──
+   2027년 1월 1일 뉴스부터 시작해요. 노란 날짜를 누르면 그날 뉴스로 바뀌어요. */
+var NEWS_ARCHIVE = [
+  {date:"2027-01-02", checked:"2027년 1월 2일 아침",
+   hint:"7개국 뉴스 · 오늘 아침에 확인한 소식이에요",
+   sub:"오늘의 <b>7개국 뉴스</b>예요. 나라마다 소식 하나씩, 쉽게 풀어 골랐어요.",
+   items:[
+    {country:"미국 · 영어", when:"1월 3일 새 의회 출범", color:"#b83a68", lead:true,
+     title:"내일 미국 새 의회가 열려요. 민주당이 상·하원 모두 다수당이 돼요",
+     body:"지난해 중간선거에서 이긴 민주당이 1월 3일부터 미국 의회 상원과 하원을 모두 이끌어요. 트럼프 대통령과 다른 당이 의회를 맡게 돼서, 관세와 군사 행동 같은 정책을 두고 의회가 대통령을 강하게 견제할 것으로 보여요.",
+     src:"뉴시스 원문 보기 →", href:"https://www.newsis.com/view/NISX20261229_0003927465"},
+    {country:"일본 · 일본어", when:"1월 1일 신년사", color:"#8a5a00",
+     title:"다카이치 총리 “올해는 책임 있는 적극재정의 원년”",
+     body:"일본 다카이치 사나에 총리가 새해 첫날, 물가가 올라 힘든 국민을 돕겠다고 약속했어요. 오는 4월부터 식료품 소비세를 낮추는 대책도 내놓겠다고 했어요.",
+     src:"뉴시스 원문 보기 →", href:"https://mobile.newsis.com/view/NISX20270101_0003932295"},
+    {country:"중국 · 중국어", when:"여행 가는 분 꼭 보세요", color:"#1f6f8b",
+     title:"중국 무비자 여행, 1월 4일부터 출발 전 사전신고가 생겨요",
+     body:"한국 사람이 비자 없이 중국에 갈 때, 이제 출발 전에 인터넷으로 미리 신고하는 제도(C-ETA)가 시작돼요. 3월 31일까지는 유예기간이라 신고 없이도 들어갈 수 있지만, 4월 1일부터는 신고와 승인이 꼭 필요해요.",
+     src:"중앙일보 원문 보기 →", href:"https://www.joongang.co.kr/article/25492711"},
+    {country:"스페인 · 스페인어", when:"1월 중순 표결 전망", color:"#56713a",
+     title:"스페인, 8년 만에 정권 교체 앞둬요. 페이호가 총리 후보로 지명됐어요",
+     body:"펠리페 6세 국왕이 국민당 대표 알베르토 누녜스 페이호를 총리 후보로 지명했어요. 의회 인준 표결은 1월 중순쯤 열릴 것으로 보여요. 표결을 통과하면 2018년부터 이어진 산체스 총리 시대가 끝나고 새 정부가 들어서요.",
+     src:"YTN 원문 보기 →", href:"https://www.ytn.co.kr/_ln/0104_202612300009202238"},
+    {country:"프랑스 · 프랑스어", when:"4월 대통령 선거", color:"#b3552d",
+     title:"마크롱 대통령, 임기 마지막 신년사… “투표는 저항 행위”",
+     body:"10년 동안 프랑스를 이끈 마크롱 대통령이 마지막 신년사를 했어요. 오는 4월 대통령 선거를 앞두고, 다른 나라의 간섭이나 여론 조작 없이 국민이 스스로 대통령을 뽑을 수 있게 지키겠다고 약속했어요. 마크롱 대통령은 5월에 퇴임해요.",
+     src:"연합뉴스 원문 보기 →", href:"https://www.yna.co.kr/view/AKR20270101009300081"},
+    {country:"독일 · 독일어", when:"12월 31일 신년 연설", color:"#6d4c9f",
+     title:"메르츠 총리 “독일 민주주의는 강하다” 국민 단결 호소",
+     body:"프리드리히 메르츠 독일 총리가 신년 연설에서 나라가 분열되지 않도록 함께하자고 말했어요. 극단주의와 외국인 혐오를 경계하고, 우크라이나 지원도 계속하겠다고 했어요.",
+     src:"뉴시스 원문 보기 →", href:"https://mobile.newsis.com/view/NISX20270101_0003932065"},
+    {country:"러시아 · 러시아어", when:"새해 휴전 중", color:"#2e7268",
+     title:"러시아·우크라이나 새해 휴전, 포로 700명씩 집으로 돌아갔어요",
+     body:"러시아와 우크라이나가 새해를 맞아 48시간 휴전에 들어갔어요. 이틀 동안 양쪽 포로 700명씩을 맞바꿔, 지금까지 모두 3,404명이 가족 품으로 돌아갔어요. 다만 휴전을 어겼다는 주장이 양쪽에서 나와 긴장은 남아 있어요.",
+     src:"한국경제 원문 보기 →", href:"https://www.hankyung.com/article/2026123142747"},
+    {country:"모모와 함께", when:"", color:"#b83a68", momo:true,
+     title:"오늘의 세계 정보, 영상으로도 만나요",
+     body:"모모가 일곱 나라 소식을 목소리로 들려주는 영상을 매일 채널에 올려요. 단어 공부와 함께 세계 소식도 챙겨 보세요.",
+     src:"모모 채널 보러 가기 →", href:"#channels"}
+   ]},
+  {date:"2027-01-01", checked:"2027년 1월 1일 아침",
+   hint:"7개국 뉴스 · 새해 첫날 아침에 확인한 소식이에요",
+   sub:"새해 첫날의 <b>7개국 뉴스</b>예요. 하루 7개국어 뉴스도 오늘부터 시작해요.",
+   items:[
+    {country:"미국 · 영어", when:"1월 3일 새 의회 출범 앞둬", color:"#b83a68", lead:true,
+     title:"새해 첫날 미국, 이틀 뒤 새 의회가 열려요",
+     body:"지난해 중간선거에서 이긴 민주당이 1월 3일부터 미국 의회 상원과 하원을 모두 이끌어요. 트럼프 대통령과 다른 당이 의회를 맡게 돼서, 새해부터 관세와 군사 행동 같은 정책을 두고 의회와 대통령이 부딪힐 것으로 보여요.",
+     src:"뉴시스 원문 보기 →", href:"https://www.newsis.com/view/NISX20261229_0003927465"},
+    {country:"일본 · 일본어", when:"오늘 신년사", color:"#8a5a00",
+     title:"다카이치 총리 새해 첫날 약속 “물가로 힘든 국민 돕겠다”",
+     body:"일본 다카이치 사나에 총리가 새해 첫날 신년사에서, 올해를 책임 있는 적극재정의 원년으로 삼겠다고 했어요. 오는 4월부터 식료품 소비세를 낮추는 대책도 내놓겠다고 약속했어요.",
+     src:"뉴시스 원문 보기 →", href:"https://mobile.newsis.com/view/NISX20270101_0003932295"},
+    {country:"중국 · 중국어", when:"여행 가는 분 꼭 보세요", color:"#1f6f8b",
+     title:"중국 무비자 여행, 1월 4일부터 출발 전 사전신고가 생겨요",
+     body:"새해에 중국 여행을 계획했다면 꼭 보세요. 비자 없이 중국에 갈 때 출발 전에 인터넷으로 미리 신고하는 제도(C-ETA)가 1월 4일부터 시작돼요. 3월 31일까지는 유예기간이지만, 4월 1일부터는 신고와 승인이 꼭 필요해요.",
+     src:"중앙일보 원문 보기 →", href:"https://www.joongang.co.kr/article/25492711"},
+    {country:"스페인 · 스페인어", when:"총리 후보 지명", color:"#56713a",
+     title:"스페인 새해부터 정권 교체 준비… 페이호가 총리 후보로 지명됐어요",
+     body:"펠리페 6세 국왕이 국민당 대표 알베르토 누녜스 페이호를 총리 후보로 지명했어요. 의회 인준 표결은 1월 중순쯤 열릴 것으로 보여요. 표결을 통과하면 2018년부터 이어진 산체스 총리 시대가 끝나고 새 정부가 들어서요.",
+     src:"YTN 원문 보기 →", href:"https://www.ytn.co.kr/_ln/0104_202612300009202238"},
+    {country:"프랑스 · 프랑스어", when:"임기 마지막 신년사", color:"#b3552d",
+     title:"마크롱 대통령 마지막 신년사… 올해 4월 새 대통령 뽑아요",
+     body:"10년 동안 프랑스를 이끈 마크롱 대통령이 임기 마지막 신년사를 했어요. 오는 4월 대통령 선거를 앞두고, 다른 나라의 간섭이나 여론 조작 없이 국민이 스스로 대통령을 뽑을 수 있게 지키겠다고 약속했어요.",
+     src:"연합뉴스 원문 보기 →", href:"https://www.yna.co.kr/view/AKR20270101009300081"},
+    {country:"독일 · 독일어", when:"어제 신년 연설", color:"#6d4c9f",
+     title:"메르츠 총리 새해 인사 “독일 민주주의는 강하다”",
+     body:"프리드리히 메르츠 독일 총리가 신년 연설에서 나라가 분열되지 않도록 함께하자고 말했어요. 극단주의와 외국인 혐오를 경계하고, 우크라이나 지원도 계속하겠다고 했어요.",
+     src:"뉴시스 원문 보기 →", href:"https://mobile.newsis.com/view/NISX20270101_0003932065"},
+    {country:"러시아 · 러시아어", when:"새해 휴전 중", color:"#2e7268",
+     title:"러시아·우크라이나, 새해 맞아 48시간 휴전에 들어갔어요",
+     body:"러시아와 우크라이나가 새해를 맞아 이틀 동안 총을 멈추기로 했어요. 양쪽 포로 700명씩을 맞바꿔 집으로 돌려보내요. 다만 휴전을 어겼다는 주장이 양쪽에서 나와 긴장은 남아 있어요.",
+     src:"한국경제 원문 보기 →", href:"https://www.hankyung.com/article/2026123142747"},
+    {country:"모모와 함께", when:"", color:"#b83a68", momo:true,
+     title:"하루 7개국어, 오늘 시작해요",
+     body:"2027년 1월 1일, 모모와 함께 하루 7개국어가 시작됐어요. 매일 일곱 나라 단어와 세계 소식을 전해요. 새해 복 많이 받으세요!",
+     src:"모모 채널 보러 가기 →", href:"#channels"}
+   ]}
+];
+var currentNews = NEWS_ARCHIVE[0];
+var newsGrid = document.getElementById("newsGrid");
+var newsCalGrid = document.getElementById("newsCalGrid");
+var newsCalTitle = document.getElementById("newsCalTitle");
+var newsCalNote = document.getElementById("newsCalNote");
+var newsCalPrev = document.getElementById("newsCalPrev");
+var newsCalNext = document.getElementById("newsCalNext");
+var newsJump = document.getElementById("newsJump");
+var newsFirst = NEWS_ARCHIVE[NEWS_ARCHIVE.length - 1];
+var newsCalCursor = (function(){
+  var p = dateParts(NEWS_ARCHIVE[0].date);
+  return {y:p.y, mo:p.mo};
+})();
+function newsByDate(dateStr){
+  for (var i = 0; i < NEWS_ARCHIVE.length; i++)
+    if (NEWS_ARCHIVE[i].date === dateStr) return NEWS_ARCHIVE[i];
+  return null;
+}
+function renderNewsCards(){
+  newsGrid.innerHTML = "";
+  currentNews.items.forEach(function(it){
+    var card = document.createElement("article");
+    card.className = "news-card" + (it.lead ? " lead" : "") + (it.momo ? " momo-news" : "");
+    if (!it.momo) card.style.borderTop = "12px solid " + it.color;
+    var top = document.createElement("div");
+    top.className = "nc-top";
+    var chip = document.createElement("span");
+    chip.className = "nc-country";
+    chip.style.background = it.color;
+    chip.textContent = it.country;
+    top.appendChild(chip);
+    if (it.when){
+      var when = document.createElement("span");
+      when.className = "nc-when";
+      when.textContent = it.when;
+      top.appendChild(when);
+    }
+    var h3 = document.createElement("h3");
+    h3.textContent = it.title;
+    var body = document.createElement("p");
+    body.textContent = it.body;
+    var src = document.createElement("div");
+    src.className = "nc-src";
+    var a = document.createElement("a");
+    a.href = it.href;
+    a.textContent = it.src;
+    if (it.href.charAt(0) !== "#"){ a.target = "_blank"; a.rel = "noopener"; }
+    src.appendChild(a);
+    card.appendChild(top); card.appendChild(h3);
+    card.appendChild(body); card.appendChild(src);
+    newsGrid.appendChild(card);
+  });
+}
+function renderNewsCalendar(){
+  newsCalTitle.textContent = newsCalCursor.y + "년 " + newsCalCursor.mo + "월";
+  newsCalGrid.innerHTML = "";
+  var firstDow = new Date(Date.UTC(newsCalCursor.y, newsCalCursor.mo - 1, 1)).getUTCDay();
+  var lastDay = new Date(Date.UTC(newsCalCursor.y, newsCalCursor.mo, 0)).getUTCDate();
+  var i, cell;
+  for (i = 0; i < firstDow; i++){
+    cell = document.createElement("span");
+    cell.className = "cal-day blank";
+    cell.setAttribute("aria-hidden", "true");
+    newsCalGrid.appendChild(cell);
+  }
+  var hasAny = false;
+  for (var d = 1; d <= lastDay; d++){
+    var ds = newsCalCursor.y + "-" + String(newsCalCursor.mo).padStart(2, "0") + "-" +
+      String(d).padStart(2, "0");
+    var entry = newsByDate(ds);
+    if (entry){
+      hasAny = true;
+      cell = document.createElement("button");
+      cell.type = "button";
+      cell.className = "cal-day has" +
+        (ds === todayStr() ? " today" : "") +
+        (ds === currentNews.date ? " selected" : "");
+      cell.setAttribute("aria-pressed", ds === currentNews.date ? "true" : "false");
+      cell.setAttribute("aria-label", dateLabel(ds) + " 7개국 뉴스 보기");
+      cell.innerHTML = "<span>" + d + '</span><span class="cal-theme">뉴스</span>';
+      (function(dateStr){
+        cell.addEventListener("click", function(){ selectNews(dateStr, true); });
+      })(ds);
+    } else {
+      cell = document.createElement("span");
+      cell.className = "cal-day" + (ds === todayStr() ? " today" : "");
+      cell.textContent = d;
+      cell.setAttribute("aria-label", dateLabel(ds) + " — 아직 뉴스가 없어요");
+    }
+    newsCalGrid.appendChild(cell);
+  }
+  newsCalNote.textContent = hasAny
+    ? "노란 날짜를 눌러 보세요. 그날의 뉴스가 아래에 나와요."
+    : "이 달에는 아직 뉴스가 없어요. ← 버튼으로 이전 달을 봐 주세요.";
+  var fp = dateParts(newsFirst.date), tp = dateParts(todayStr());
+  var lp = dateParts(NEWS_ARCHIVE[0].date);
+  var maxMonth = Math.max(monthKey(tp.y, tp.mo), monthKey(lp.y, lp.mo));
+  newsCalPrev.disabled = monthKey(newsCalCursor.y, newsCalCursor.mo) <= monthKey(fp.y, fp.mo);
+  newsCalNext.disabled = monthKey(newsCalCursor.y, newsCalCursor.mo) >= maxMonth;
+}
+newsCalPrev.addEventListener("click", function(){
+  newsCalCursor.mo--; if (newsCalCursor.mo < 1){ newsCalCursor.mo = 12; newsCalCursor.y--; }
+  renderNewsCalendar();
+});
+newsCalNext.addEventListener("click", function(){
+  newsCalCursor.mo++; if (newsCalCursor.mo > 12){ newsCalCursor.mo = 1; newsCalCursor.y++; }
+  renderNewsCalendar();
+});
+function renderNewsJump(){
+  newsJump.innerHTML = "";
+  NEWS_ARCHIVE.forEach(function(entry){
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "word-jump-btn" + (entry.date === currentNews.date ? " on" : "");
+    b.setAttribute("aria-pressed", entry.date === currentNews.date ? "true" : "false");
+    var p = dateParts(entry.date);
+    b.textContent = relativeLabel(entry.date) + " " + p.mo + "/" + p.d + " · 7개국 뉴스";
+    b.addEventListener("click", function(){ selectNews(entry.date, true); });
+    newsJump.appendChild(b);
+  });
+}
+function selectNews(dateStr, scroll){
+  var entry = newsByDate(dateStr);
+  if (!entry) return;
+  currentNews = entry;
+  var p = dateParts(entry.date);
+  newsCalCursor = {y:p.y, mo:p.mo};
+  document.getElementById("newsDateBadge").textContent = relativeLabel(entry.date);
+  document.getElementById("newsDateBig").textContent = dateLabel(entry.date);
+  document.getElementById("newsDateSub").innerHTML = entry.sub;
+  document.getElementById("newsDateBarDate").textContent =
+    p.y + "년 " + p.mo + "월 " + p.d + "일 " +
+    DAYS[new Date(Date.UTC(p.y, p.mo - 1, p.d)).getUTCDay()] + "요일";
+  document.getElementById("newsDateBarHint").textContent = entry.hint;
+  document.getElementById("newsNote").innerHTML =
+    "이 소식은 <b>" + entry.checked + "</b>에 확인했어요. 시간이 지나면 내용이 달라질 수 있으니, 최신 소식은 각 카드의 원문에서 확인해 주세요.";
+  renderNewsCalendar();
+  renderNewsJump();
+  renderNewsCards();
+  newsGrid.classList.remove("swap");
+  void newsGrid.offsetWidth;
+  newsGrid.classList.add("swap");
+  try { history.replaceState(null, "", "#news-" + entry.date); } catch (e) {}
+  if (scroll){
+    var bar = document.getElementById("newsDateBar");
+    if (bar) bar.scrollIntoView({behavior:"smooth", block:"start"});
+  }
+}
+/* 주소에 #news-2027-01-01 처럼 날짜가 있으면 그날 뉴스로 열어요 */
+(function initNews(){
+  var m = INITIAL_HASH.match(/^#news-(\d{4}-\d{2}-\d{2})$/);
+  var start = (m && newsByDate(m[1])) ? m[1] : NEWS_ARCHIVE[0].date;
+  selectNews(start, false);
+  if (!m){
+    /* 단어 날짜 주소로 들어온 경우 주소를 단어 쪽으로 되돌려요 */
+    var w = INITIAL_HASH.match(/^#today-(\d{4}-\d{2}-\d{2})$/);
+    if (w) try { history.replaceState(null, "", "#today-" + w[1]); } catch (e) {}
+    else if (!INITIAL_HASH) try { history.replaceState(null, "", location.pathname + location.search); } catch (e) {}
+    else try { history.replaceState(null, "", INITIAL_HASH); } catch (e) {}
+  }
 })();
 
 /* ── 세계 시계 ── */
@@ -4004,18 +4290,54 @@ var WX_COORDS = {
   "스페인":[40.4168,-3.7038], "프랑스":[48.8566,2.3522], "독일":[52.5200,13.4050],
   "러시아":[55.7558,37.6173]
 };
-var clockDefs = [{name:"서울", city:"대한민국", tz:"Asia/Seoul", seoul:true, lat:37.5665, lon:126.9780, wxName:"서울"}]
+/* 나라 국기: 카드 배경에 크게 흐리게 + 이름 옆 작은 국기 (나라마다 색이 달라요) */
+function flagSvg(inner){
+  return '<svg viewBox="0 0 60 40" preserveAspectRatio="none" aria-hidden="true" focusable="false">' + inner + '</svg>';
+}
+var FLAG_SVG = {
+  "대한민국": flagSvg('<rect width="60" height="40" fill="#fff"/>' +
+    '<circle cx="30" cy="20" r="9" fill="#0047a0"/>' +
+    '<path d="M21 20a9 9 0 0 1 18 0 4.5 4.5 0 0 1-9 0 4.5 4.5 0 0 0-9 0z" fill="#cd2e3a"/>' +
+    '<g fill="#111"><rect x="6" y="5" width="9" height="2.2"/><rect x="6" y="9" width="9" height="2.2"/><rect x="6" y="13" width="9" height="2.2"/>' +
+    '<rect x="45" y="25" width="9" height="2.2"/><rect x="45" y="29" width="9" height="2.2"/><rect x="45" y="33" width="9" height="2.2"/>' +
+    '<rect x="45" y="5" width="4" height="2.2"/><rect x="50" y="5" width="4" height="2.2"/><rect x="45" y="9" width="9" height="2.2"/><rect x="45" y="13" width="4" height="2.2"/><rect x="50" y="13" width="4" height="2.2"/>' +
+    '<rect x="6" y="25" width="9" height="2.2"/><rect x="6" y="29" width="4" height="2.2"/><rect x="11" y="29" width="4" height="2.2"/><rect x="6" y="33" width="9" height="2.2"/></g>'),
+  "미국": flagSvg('<rect width="60" height="40" fill="#fff"/>' +
+    '<g fill="#b22234"><rect y="0" width="60" height="3.1"/><rect y="6.2" width="60" height="3.1"/><rect y="12.3" width="60" height="3.1"/><rect y="18.5" width="60" height="3.1"/><rect y="24.6" width="60" height="3.1"/><rect y="30.8" width="60" height="3.1"/><rect y="36.9" width="60" height="3.1"/></g>' +
+    '<rect width="25" height="21.6" fill="#3c3b6e"/>' +
+    '<g fill="#fff"><circle cx="4" cy="4" r="1.3"/><circle cx="9.5" cy="4" r="1.3"/><circle cx="15" cy="4" r="1.3"/><circle cx="20.5" cy="4" r="1.3"/>' +
+    '<circle cx="4" cy="9" r="1.3"/><circle cx="9.5" cy="9" r="1.3"/><circle cx="15" cy="9" r="1.3"/><circle cx="20.5" cy="9" r="1.3"/>' +
+    '<circle cx="4" cy="14" r="1.3"/><circle cx="9.5" cy="14" r="1.3"/><circle cx="15" cy="14" r="1.3"/><circle cx="20.5" cy="14" r="1.3"/>' +
+    '<circle cx="6.8" cy="18.5" r="1.3"/><circle cx="12.3" cy="18.5" r="1.3"/><circle cx="17.8" cy="18.5" r="1.3"/></g>'),
+  "일본": flagSvg('<rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="8.5" fill="#bc002d"/>'),
+  "중국": flagSvg('<rect width="60" height="40" fill="#de2910"/>' +
+    '<polygon points="12,5 13.8,9.6 18.7,9.8 14.8,12.8 16.2,17.5 12,14.7 7.8,17.5 9.2,12.8 5.3,9.8 10.2,9.6" fill="#ffde00"/>' +
+    '<g fill="#ffde00"><circle cx="23" cy="6" r="2"/><circle cx="26" cy="11" r="2"/><circle cx="26" cy="17" r="2"/><circle cx="23" cy="22" r="2"/></g>'),
+  "스페인": flagSvg('<rect width="60" height="40" fill="#f1bf00"/><rect width="60" height="10" fill="#aa151b"/><rect y="30" width="60" height="10" fill="#aa151b"/>' +
+    '<rect x="13" y="15" width="7" height="10" fill="#aa151b" stroke="#fff" stroke-width="1.2"/>'),
+  "프랑스": flagSvg('<rect width="20" height="40" fill="#0055a4"/><rect x="20" width="20" height="40" fill="#fff"/><rect x="40" width="20" height="40" fill="#ef4135"/>'),
+  "독일": flagSvg('<rect width="60" height="13.4" fill="#111"/><rect y="13.4" width="60" height="13.3" fill="#dd0000"/><rect y="26.7" width="60" height="13.3" fill="#ffce00"/>'),
+  "러시아": flagSvg('<rect width="60" height="13.4" fill="#fff"/><rect y="13.4" width="60" height="13.3" fill="#0039a6"/><rect y="26.7" width="60" height="13.3" fill="#d52b1e"/>')
+};
+var FLAG_ACCENT = {
+  "대한민국":"#cd2e3a", "미국":"#5b7fd4", "일본":"#e05260", "중국":"#e8b400",
+  "스페인":"#e07b39", "프랑스":"#5b8fd4", "독일":"#ffce00", "러시아":"#7fa8d9"
+};
+var clockDefs = [{name:"서울", city:"대한민국", flag:"대한민국", tz:"Asia/Seoul", seoul:true, lat:37.5665, lon:126.9780, wxName:"서울"}]
   .concat(COUNTRIES.map(function(c){
     var co = WX_COORDS[c.name] || [0,0];
-    return {name:c.city, city:c.name + " · " + c.lang, tz:c.tz,
+    return {name:c.city, city:c.name + " · " + c.lang, flag:c.name, tz:c.tz,
       lat:co[0], lon:co[1], wxName:c.capital};
   }));
 var clockEls = clockDefs.map(function(d, i){
   var el = document.createElement("div");
   el.className = "clock reveal" + (d.seoul ? " seoul" : "");
   el.style.animationDelay = (i * 0.05) + "s";
+  el.style.setProperty("--flag-accent", FLAG_ACCENT[d.flag] || "#fff");
   el.innerHTML =
-    '<div class="city"><span>' + d.name + '<br><span class="sky" aria-hidden="true"></span></span>' +
+    '<span class="flag-bg" aria-hidden="true">' + (FLAG_SVG[d.flag] || "") + '</span>' +
+    '<div class="city"><span class="city-name-wrap"><span class="flag-chip" role="img" aria-label="' + d.flag + ' 국기">' + (FLAG_SVG[d.flag] || "") + '</span>' +
+    '<span>' + d.name + '<br><span class="sky" aria-hidden="true"></span></span></span>' +
     '<span class="analog" aria-hidden="true"><i class="hh"></i><i class="mh"></i><i class="sh"></i></span></div>' +
     '<div class="time"></div><div class="date"></div>' +
     '<span class="diff"></span>' +
