@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="only light">
 <meta name="description" content="하루 7개국어 daily7words — 매일 한마디를 영어·일본어·중국어·스페인어·프랑스어·독일어·러시아어로 배우고, 오늘의 세계 뉴스와 7개국 시간·날씨·환율·지리·여행 정보, 대한민국 대사관 긴급 연락처까지 한곳에서 봐요.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23ffd400'/%3E%3Ctext x='50' y='76' font-size='72' font-weight='900' text-anchor='middle' fill='%23ff2e88' font-family='Arial Black,Arial'%3E7%3C/text%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%23f2c94c'/%3E%3Ctext x='50' y='76' font-size='72' font-weight='900' text-anchor='middle' fill='%23c2436f' font-family='Arial Black,Arial'%3E7%3C/text%3E%3C/svg%3E">
 <title>하루 7개국어 daily7words</title>
 <meta property="og:type" content="website">
 <meta property="og:title" content="하루 7개국어 daily7words">
@@ -18,8 +18,8 @@
 <style>
   :root{
     --ink:#111111; --paper:#fff7e6;
-    --pink:#ff2e88; --yellow:#ffd400; --cyan:#00c2ff; --lime:#8ee000;
-    --orange:#ff6b00; --purple:#7b2ff7; --red:#ff3131; --teal:#00c9a7;
+    --pink:#c2436f; --yellow:#f2c94c; --cyan:#4aa8c7; --lime:#9ab84a;
+    --orange:#e07b39; --purple:#6d4c9f; --red:#c94f4f; --teal:#3a9a8c;
     --spring:cubic-bezier(.34,1.56,.64,1);
   }
   *{box-sizing:border-box}
@@ -491,7 +491,7 @@
   .chan .handle{font-weight:700;font-size:14.5px;opacity:.8;word-break:break-all}
   .chan .go{margin-top:auto;font-weight:900;font-size:14px}
   .chan.k1{border-top:12px solid var(--pink)} .chan.k2{border-top:12px solid var(--red)}
-  .chan.k3{border-top:12px solid #1877f2} .chan.k4{border-top:12px solid var(--ink)}
+  .chan.k3{border-top:12px solid #4a7fb5} .chan.k4{border-top:12px solid var(--ink)}
   .chan.k5{border-top:12px solid var(--purple)} .chan.k6{border-top:12px solid var(--teal)}
   .chan.k7{border-top:12px solid var(--cyan)}
   .chan.k8{background:var(--ink);color:var(--yellow);justify-content:center;align-items:center;text-align:center}
@@ -750,7 +750,7 @@
   .fx-card.k-krw .fx-conv{border-top-color:rgba(255,255,255,.4)}
   .fx-status{margin-top:22px;background:#fff;border:3.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink);
     padding:15px 18px;font-weight:700;font-size:14.5px;line-height:1.7}
-  .fx-status .ok{color:#00775f;font-weight:900}
+  .fx-status .ok{color:#2e7268;font-weight:900}
   .fx-status .err{color:var(--red);font-weight:900}
   .fx-status a{font-weight:900;text-underline-offset:3px}
   @media (max-width:860px){
@@ -975,8 +975,8 @@
      모든 구간에 배경·글자색을 명시하고, 검은 배경 위 글씨는 흰색으로,
      밝은 색 배경 위 흰 글씨는 배경을 진하게 해 보이게 맞췄어요. */
   :root{color-scheme:only light;
-    --pink-dark:#d6006d; --red-dark:#c81e1e; --orange-dark:#c24e00;
-    --cyan-dark:#0077a8; --teal-dark:#00775f}
+    --pink-dark:#b83a68; --red-dark:#a03a30; --orange-dark:#b3552d;
+    --cyan-dark:#1f6f8b; --teal-dark:#2e7268}
   body{background:var(--paper);color:var(--ink)}
   .hero,#travel,.learn-sec,#owner{background-color:var(--paper);color:var(--ink)}
   .today{background-color:#fff;color:var(--ink)}
@@ -1735,7 +1735,7 @@
   .welcome-gate{position:fixed;inset:0;z-index:200;display:grid;place-items:center;
     padding:20px;overflow:auto;cursor:pointer;
     background:radial-gradient(circle,rgba(255,255,255,.22) 1.8px,transparent 1.9px) 0 0/24px 24px,
-      linear-gradient(150deg,var(--pink) 0%,#ff5c39 52%,var(--orange) 100%)}
+      linear-gradient(150deg,var(--pink) 0%,#d97b5f 52%,var(--orange) 100%)}
   .welcome-gate[hidden]{display:none}
   .welcome-gate.leaving{animation:gateOut .38s ease forwards}
   @keyframes gateOut{to{opacity:0;transform:scale(1.04)}}
@@ -1831,7 +1831,7 @@
     padding:15px 18px}
   .wx-status-text{margin:0;font-weight:700;font-size:14.5px;line-height:1.7;flex:1 1 320px;
     text-wrap:balance;word-break:keep-all}
-  .wx-status-text .ok{color:#00775f;font-weight:900}
+  .wx-status-text .ok{color:#2e7268;font-weight:900}
   .wx-status-text .err{color:var(--red-dark);font-weight:900}
   .wx-status-text a{font-weight:900;text-underline-offset:3px}
   .wx-refresh{flex:none;background:var(--pink-dark);color:#fff;border:3px solid var(--ink);
@@ -2024,7 +2024,7 @@
   .cg h3{margin:0 0 3px;font-size:17px;font-weight:900;display:flex;align-items:center;gap:8px}
   .cg-no{display:inline-grid;place-items:center;width:25px;height:25px;border-radius:50%;
     color:#fff;font-size:13.5px;flex:none}
-  .cg1 .cg-no{background:var(--pink-dark)} .cg2 .cg-no{background:var(--cyan-dark,#0077a8)}
+  .cg1 .cg-no{background:var(--pink-dark)} .cg2 .cg-no{background:var(--cyan-dark,#1f6f8b)}
   .cg3 .cg-no{background:var(--red-dark)} .cg4 .cg-no{background:var(--purple)}
   .cg p{margin:0 0 10px;font-size:13.5px;font-weight:600;opacity:.75;line-height:1.5}
   .cg-links{display:flex;flex-wrap:wrap;gap:7px}
@@ -2132,6 +2132,145 @@
   }
   @media (prefers-reduced-motion:reduce){
     .reveal.in{animation:none}
+  }
+
+  /* ════════════════════════════════════════════════════════════
+     카테고리별 색 (2027-01-02)
+     안내 지도의 네 묶음을 색으로 구분해요. 원색 대신 차분한
+     자연 색을 쓰고, 같은 묶음 안에서는 섹션마다 농도가 조금씩
+     달라지며 자연스럽게 이어져요.
+       1 배우기     살구·테라코타
+       2 세계 소식  바다 청록
+       3 여행·안전  벽돌빛 (긴급은 더 진하게)
+       4 함께하기   라벤더·자두
+     배경은 모두 연하게, 글자는 진하게 — 어느 섹션에서도
+     제목·설명이 또렷하게 보여요.
+     ════════════════════════════════════════════════════════════ */
+  :root{
+    --ink:#26221f; --paper:#faf3e7;
+    --cat-learn:#a44a24; --cat-world:#17616b;
+    --cat-safe:#a03a30; --cat-together:#63457f;
+  }
+  body{background:#fffaf2;color:var(--ink)}
+  .hero{background:linear-gradient(165deg,#fff8ee 0%,#fdf0f1 55%,#f3effa 100%)}
+  .nav{background:rgba(255,250,242,.94)}
+  ::selection{background:var(--pink-dark);color:#fff}
+  :focus-visible{outline-color:var(--cat-together)}
+  ::-webkit-scrollbar-thumb{background:#d98aa8}
+  .scroll-progress,.momo-rainbow,.welcome-rainbow{
+    background:linear-gradient(90deg,#c96a5e,#e0a458,#e8cf7a,#a9bd6d,#6fa8b8,#8b7ab5,#c97a9b)}
+
+  /* 상단 메뉴도 카테고리 색으로 */
+  .nav a.pill[href="#today"]{background:#fbe9da}
+  .nav a.pill[href="#today"]:hover{background:#f6d9c3}
+  .nav a.pill[href="#news"],.nav a.pill[href="#clocks"]{background:#e2eff1}
+  .nav a.pill[href="#news"]:hover,.nav a.pill[href="#clocks"]:hover{background:#cfe4e7}
+  .nav a.pill[href="#travel"]{background:#faeae3}
+  .nav a.pill[href="#travel"]:hover{background:#f4d9cd}
+  .nav a.pill[href="#ask"]{background:#ece3f5}
+  .nav a.pill[href="#ask"]:hover{background:#ddcfee}
+  .nav a.pill.sos{background:var(--cat-safe);color:#fff}
+  .nav a.pill.sos:hover{background:#8c2f27}
+
+  /* 안내 지도: 묶음마다 연한 배경 + 진한 번호 */
+  .contents{background:#fffaf2}
+  .cg{padding:18px 18px 16px;border:2.5px solid var(--ink)}
+  .cg1{background:linear-gradient(170deg,#fdf3ea,#fbe7d7);border-top:7px solid var(--cat-learn)}
+  .cg2{background:linear-gradient(170deg,#eff6f7,#e0edef);border-top:7px solid var(--cat-world)}
+  .cg3{background:linear-gradient(170deg,#fdf1ee,#f8e2de);border-top:7px solid var(--cat-safe)}
+  .cg4{background:linear-gradient(170deg,#f6f1fa,#ece3f5);border-top:7px solid var(--cat-together)}
+  .cg1 .cg-no{background:var(--cat-learn)} .cg2 .cg-no{background:var(--cat-world)}
+  .cg3 .cg-no{background:var(--cat-safe)} .cg4 .cg-no{background:var(--cat-together)}
+  .cg p{color:#3d3833;opacity:1}
+  .cg-links a{background:#fff}
+  .cg1 .cg-links a{border-color:var(--cat-learn)} .cg1 .cg-links a:hover{background:#f6d9c3}
+  .cg2 .cg-links a{border-color:var(--cat-world)} .cg2 .cg-links a:hover{background:#cfe4e7}
+  .cg3 .cg-links a{border-color:var(--cat-safe)} .cg3 .cg-links a:hover{background:#f4d9cd}
+  .cg4 .cg-links a{border-color:var(--cat-together)} .cg4 .cg-links a:hover{background:#ddcfee}
+
+  /* 섹션 배경: 카테고리 안에서 농도가 조금씩 변해요 */
+  #today{background:linear-gradient(180deg,#fffaf4,#fdf1e7)}
+  #learn{background:linear-gradient(180deg,#fdf4ea,#fae9da)}
+  #quiz{background:linear-gradient(180deg,#fbf0e6,#f7e3d3)}
+  #newyear{background:linear-gradient(180deg,#fdf6ec,#fbeed9)}
+  #news{background:linear-gradient(180deg,#f2f8f8,#e6f1f2)}
+  #clocks{background:linear-gradient(180deg,#eef5f6,#e0edef)}
+  #fx{background:linear-gradient(180deg,#eff6f3,#e2efe9)}
+  #travel{background:linear-gradient(180deg,#fdf5f1,#faeae3)}
+  #sos{background:linear-gradient(180deg,#fcf0ee,#f8e2de)}
+  #momo{background:linear-gradient(180deg,#faf3f7,#f3e8f0)}
+  #owner{background:linear-gradient(180deg,#f8f4fb,#f0e9f7)}
+  #ask{background:linear-gradient(180deg,#f6f1fa,#ece3f5)}
+  #qa{background:linear-gradient(180deg,#faf7fc,#f2ecf8)}
+  #channels{background:linear-gradient(180deg,#f5f0fa,#eadff4)}
+  #legal{background:linear-gradient(180deg,#f7f5f2,#efece8)}
+
+  /* 모든 섹션 글자는 진하게 (연한 배경 위 흰 글씨 방지) */
+  #today,#news,#clocks,#fx,#travel,#sos,#learn,#quiz,#newyear,
+  #momo,#owner,#ask,#qa,#channels,#legal{color:var(--ink)}
+  section .sec-sub{color:#3d3833}
+  #sos .sos-grid-head{color:var(--ink)}
+  #sos .sos-grid-sub{color:#3d3833}
+  #clocks .wx-guide span{color:var(--ink);background:#fff;border-color:var(--cat-world)}
+  #clocks .wx-guide b{background:#f2c94c;color:var(--ink)}
+  .news-card .nc-when{opacity:.85}
+  .contents-title span{opacity:.85}
+
+  /* 제목 강조 칩도 카테고리 색으로 */
+  #today h2 .hl,#learn h2 .hl,#quiz h2 .hl,#newyear h2 .hl{
+    background:var(--cat-learn);color:#fff}
+  #news h2 .hl,#clocks h2 .hl,#fx h2 .hl{
+    background:var(--cat-world);color:#fff}
+  #travel h2 .hl,#sos h2 .hl{background:var(--cat-safe);color:#fff}
+  #momo h2 .hl,#owner h2 .hl,#ask h2 .hl,#qa h2 .hl,
+  #channels h2 .hl,#legal h2 .hl{background:var(--cat-together);color:#fff}
+
+  /* 진한 띠·상자는 카테고리 진한 색으로 (검정 대신) */
+  .phrase-bar{background:#7a3b22;box-shadow:4px 4px 0 #d99a6c}
+  .phrase-bar .ko{color:#f6d47c}
+  .play-all{background:#b5c46a;color:var(--ink)}
+  .news-date-bar{background:#17494f;box-shadow:4px 4px 0 #6fa8b8}
+  .news-date-bar .nd{color:#f6d47c}
+  .momo-greet{background:#43304f;box-shadow:4px 4px 0 #a58fc0}
+  .momo-greet .q{color:#f6d47c}
+  .ask-how,.ask-preview{background:#43304f}
+  .ask-how{box-shadow:6px 6px 0 rgba(67,48,79,.4)}
+  .ask-preview{box-shadow:6px 6px 0 #a58fc0}
+  .clock{background:#1e2e33;border-color:#1e2e33;color:#fff;
+    box-shadow:4px 4px 0 rgba(30,46,51,.35)}
+  .clock:hover{box-shadow:5px 6px 0 rgba(30,46,51,.35)}
+  .clock.night{background:linear-gradient(160deg,#2a2f4d,#1e2e33 78%)}
+  .clock.seoul,.clock.seoul.night{background:#f2c94c;color:var(--ink);border-color:var(--ink)}
+  .wx-summary{background:#f6d47c;border-color:var(--ink);box-shadow:4px 4px 0 #6fa8b8}
+  .wx-status{box-shadow:4px 4px 0 #6fa8b8}
+  .fx-card.k-krw{background:#1e2e33}
+  .fx-card.k-krw .fx-name{background:#f2c94c;color:var(--ink)}
+  footer{background:#2b2426}
+
+  /* 버튼·작은 강조 */
+  .btn.momo,.ai-tag,.bgm-btn{background:#6d4c9f;color:#fff}
+  .bgm-btn.on,.repeat-btn.on{background:var(--pink-dark)}
+  .vol-btn{background:#a8d2e0}
+  .player-bar.playing{background:#fbe9da}
+  .dots i.on{background:var(--pink-dark)}
+  .cal-day.has{background:#f6d47c}
+  .word-side{background:#fff;box-shadow:6px 6px 0 #d99a6c}
+  .news-card.lead{background:#fff8ee}
+  .qa-post,.qa-empty{background:#fff}
+  .embassy-box{border-color:var(--cat-safe);box-shadow:5px 5px 0 #d99a8f}
+  .embassy-box .unify-note,.sos-card .unify-note{
+    background:#f8e2de;border-color:var(--cat-safe)}
+  .op1{background:#d98aa8} .op1 .rk{color:#fff;text-shadow:4px 4px 0 rgba(38,34,31,.55)}
+  .op2{background:#7fb8cc} .op2 .rk{color:var(--ink);text-shadow:4px 4px 0 #fff}
+  .op3{background:#f2c94c} .op3 .rk{color:#63457f;text-shadow:4px 4px 0 #fff}
+  .op4{background:#b5c46a} .op4 .rk{color:var(--ink);text-shadow:4px 4px 0 #fff}
+  .welcome-gate{background:radial-gradient(circle,rgba(255,255,255,.22) 1.8px,transparent 1.9px) 0 0/24px 24px,
+    linear-gradient(150deg,#c65b7c 0%,#d97b5f 55%,#e0a458 100%)}
+  .welcome-bubble b{color:var(--pink-dark)}
+  .welcome-start{background:var(--pink-dark)}
+  .quiz-kind.fun{background:#b3552d;color:#fff}
+  @media (max-width:640px){
+    .cg{padding:15px 15px 13px}
   }
 </style>
 </head>
@@ -2300,8 +2439,8 @@
       <span class="nh">7개국 뉴스 · 오늘 아침에 확인한 소식이에요</span>
     </div>
     <div class="news-grid">
-      <article class="news-card lead reveal" style="border-top:12px solid #d6006d">
-        <div class="nc-top"><span class="nc-country" style="background:#d6006d">미국 · 영어</span><span class="nc-when">1월 3일 새 의회 출범</span></div>
+      <article class="news-card lead reveal" style="border-top:12px solid #b83a68">
+        <div class="nc-top"><span class="nc-country" style="background:#b83a68">미국 · 영어</span><span class="nc-when">1월 3일 새 의회 출범</span></div>
         <h3>내일 미국 새 의회가 열려요. 민주당이 상·하원 모두 다수당이 돼요</h3>
         <p>지난해 중간선거에서 이긴 민주당이 1월 3일부터 미국 의회 상원과 하원을 모두 이끌어요. 트럼프 대통령과 다른 당이 의회를 맡게 돼서, 관세와 군사 행동 같은 정책을 두고 의회가 대통령을 강하게 견제할 것으로 보여요.</p>
         <div class="nc-src"><a href="https://www.newsis.com/view/NISX20261229_0003927465" target="_blank" rel="noopener">뉴시스 원문 보기 →</a></div>
@@ -2312,38 +2451,38 @@
         <p>일본 다카이치 사나에 총리가 새해 첫날, 물가가 올라 힘든 국민을 돕겠다고 약속했어요. 오는 4월부터 식료품 소비세를 낮추는 대책도 내놓겠다고 했어요.</p>
         <div class="nc-src"><a href="https://mobile.newsis.com/view/NISX20270101_0003932295" target="_blank" rel="noopener">뉴시스 원문 보기 →</a></div>
       </article>
-      <article class="news-card reveal" style="border-top:12px solid #0077a8">
-        <div class="nc-top"><span class="nc-country" style="background:#0077a8">중국 · 중국어</span><span class="nc-when">여행 가는 분 꼭 보세요</span></div>
+      <article class="news-card reveal" style="border-top:12px solid #1f6f8b">
+        <div class="nc-top"><span class="nc-country" style="background:#1f6f8b">중국 · 중국어</span><span class="nc-when">여행 가는 분 꼭 보세요</span></div>
         <h3>중국 무비자 여행, 1월 4일부터 출발 전 사전신고가 생겨요</h3>
         <p>한국 사람이 비자 없이 중국에 갈 때, 이제 출발 전에 인터넷으로 미리 신고하는 제도(C-ETA)가 시작돼요. 3월 31일까지는 유예기간이라 신고 없이도 들어갈 수 있지만, 4월 1일부터는 신고와 승인이 꼭 필요해요.</p>
         <div class="nc-src"><a href="https://www.joongang.co.kr/article/25492711" target="_blank" rel="noopener">중앙일보 원문 보기 →</a></div>
       </article>
-      <article class="news-card reveal d1" style="border-top:12px solid #4d7c00">
-        <div class="nc-top"><span class="nc-country" style="background:#4d7c00">스페인 · 스페인어</span><span class="nc-when">1월 중순 표결 전망</span></div>
+      <article class="news-card reveal d1" style="border-top:12px solid #56713a">
+        <div class="nc-top"><span class="nc-country" style="background:#56713a">스페인 · 스페인어</span><span class="nc-when">1월 중순 표결 전망</span></div>
         <h3>스페인, 8년 만에 정권 교체 앞둬요. 페이호가 총리 후보로 지명됐어요</h3>
         <p>펠리페 6세 국왕이 국민당 대표 알베르토 누녜스 페이호를 총리 후보로 지명했어요. 의회 인준 표결은 1월 중순쯤 열릴 것으로 보여요. 표결을 통과하면 2018년부터 이어진 산체스 총리 시대가 끝나고 새 정부가 들어서요.</p>
         <div class="nc-src"><a href="https://www.ytn.co.kr/_ln/0104_202612300009202238" target="_blank" rel="noopener">YTN 원문 보기 →</a></div>
       </article>
-      <article class="news-card reveal d2" style="border-top:12px solid #c24e00">
-        <div class="nc-top"><span class="nc-country" style="background:#c24e00">프랑스 · 프랑스어</span><span class="nc-when">4월 대통령 선거</span></div>
+      <article class="news-card reveal d2" style="border-top:12px solid #b3552d">
+        <div class="nc-top"><span class="nc-country" style="background:#b3552d">프랑스 · 프랑스어</span><span class="nc-when">4월 대통령 선거</span></div>
         <h3>마크롱 대통령, 임기 마지막 신년사… “투표는 저항 행위”</h3>
         <p>10년 동안 프랑스를 이끈 마크롱 대통령이 마지막 신년사를 했어요. 오는 4월 대통령 선거를 앞두고, 다른 나라의 간섭이나 여론 조작 없이 국민이 스스로 대통령을 뽑을 수 있게 지키겠다고 약속했어요. 마크롱 대통령은 5월에 퇴임해요.</p>
         <div class="nc-src"><a href="https://www.yna.co.kr/view/AKR20270101009300081" target="_blank" rel="noopener">연합뉴스 원문 보기 →</a></div>
       </article>
-      <article class="news-card reveal" style="border-top:12px solid #7b2ff7">
-        <div class="nc-top"><span class="nc-country" style="background:#7b2ff7">독일 · 독일어</span><span class="nc-when">12월 31일 신년 연설</span></div>
+      <article class="news-card reveal" style="border-top:12px solid #6d4c9f">
+        <div class="nc-top"><span class="nc-country" style="background:#6d4c9f">독일 · 독일어</span><span class="nc-when">12월 31일 신년 연설</span></div>
         <h3>메르츠 총리 “독일 민주주의는 강하다” 국민 단결 호소</h3>
         <p>프리드리히 메르츠 독일 총리가 신년 연설에서 나라가 분열되지 않도록 함께하자고 말했어요. 극단주의와 외국인 혐오를 경계하고, 우크라이나 지원도 계속하겠다고 했어요.</p>
         <div class="nc-src"><a href="https://mobile.newsis.com/view/NISX20270101_0003932065" target="_blank" rel="noopener">뉴시스 원문 보기 →</a></div>
       </article>
-      <article class="news-card reveal d1" style="border-top:12px solid #00775f">
-        <div class="nc-top"><span class="nc-country" style="background:#00775f">러시아 · 러시아어</span><span class="nc-when">새해 휴전 중</span></div>
+      <article class="news-card reveal d1" style="border-top:12px solid #2e7268">
+        <div class="nc-top"><span class="nc-country" style="background:#2e7268">러시아 · 러시아어</span><span class="nc-when">새해 휴전 중</span></div>
         <h3>러시아·우크라이나 새해 휴전, 포로 700명씩 집으로 돌아갔어요</h3>
         <p>러시아와 우크라이나가 새해를 맞아 48시간 휴전에 들어갔어요. 이틀 동안 양쪽 포로 700명씩을 맞바꿔, 지금까지 모두 3,404명이 가족 품으로 돌아갔어요. 다만 휴전을 어겼다는 주장이 양쪽에서 나와 긴장은 남아 있어요.</p>
         <div class="nc-src"><a href="https://www.hankyung.com/article/2026123142747" target="_blank" rel="noopener">한국경제 원문 보기 →</a></div>
       </article>
       <article class="news-card momo-news reveal d2">
-        <div class="nc-top"><span class="nc-country" style="background:#d6006d">모모와 함께</span></div>
+        <div class="nc-top"><span class="nc-country" style="background:#b83a68">모모와 함께</span></div>
         <h3>오늘의 세계 정보, 영상으로도 만나요</h3>
         <p>모모가 일곱 나라 소식을 목소리로 들려주는 영상을 매일 채널에 올려요. 단어 공부와 함께 세계 소식도 챙겨 보세요.</p>
         <div class="nc-src"><a href="#channels">모모 채널 보러 가기 →</a></div>
@@ -2500,44 +2639,44 @@
     </div>
     <p class="sec-sub reveal d1">2027년 새해 첫날, 모모와 주인장 리키강이 일곱 나라 말로 인사해요. 카드를 누르면 그 나라 말로 들려줘요.</p>
     <div class="ny-grid" id="nyGrid">
-      <button type="button" class="ny-card reveal" style="background:#d6006d;color:#fff" data-lang="en-US" data-say="Happy New Year!">
+      <button type="button" class="ny-card reveal" style="background:#b83a68;color:#fff" data-lang="en-US" data-say="Happy New Year!">
         <span class="ny-lang">영어 · 미국</span>
         <span class="ny-phrase" style="display:block">Happy New Year!</span>
         <span class="ny-pron">해피 뉴 이어</span>
         <span class="ny-tap">눌러서 듣고 따라 하기</span></button>
-      <button type="button" class="ny-card reveal d1" style="background:var(--yellow)" data-lang="ja-JP" data-say="明けましておめでとうございます">
+      <button type="button" class="ny-card reveal d1" style="background:#f2c94c" data-lang="ja-JP" data-say="明けましておめでとうございます">
         <span class="ny-lang">일본어 · 일본</span>
         <span class="ny-phrase" style="display:block">明けましておめでとうございます</span>
         <span class="ny-pron">아케마시테 오메데토 고자이마스</span>
         <span class="ny-tap">눌러서 듣고 따라 하기</span></button>
-      <button type="button" class="ny-card reveal d2" style="background:var(--cyan)" data-lang="zh-CN" data-say="新年快乐">
+      <button type="button" class="ny-card reveal d2" style="background:#7fb8cc" data-lang="zh-CN" data-say="新年快乐">
         <span class="ny-lang">중국어 · 중국</span>
         <span class="ny-phrase" style="display:block">新年快乐</span>
         <span class="ny-pron">신녠 콰일러</span>
         <span class="ny-tap">눌러서 듣고 따라 하기</span></button>
-      <button type="button" class="ny-card reveal d3" style="background:var(--lime)" data-lang="es-ES" data-say="¡Feliz Año Nuevo!">
+      <button type="button" class="ny-card reveal d3" style="background:#b5c46a" data-lang="es-ES" data-say="¡Feliz Año Nuevo!">
         <span class="ny-lang">스페인어 · 스페인</span>
         <span class="ny-phrase" style="display:block">¡Feliz Año Nuevo!</span>
         <span class="ny-pron">펠리스 아뇨 누에보</span>
         <span class="ny-tap">눌러서 듣고 따라 하기</span></button>
-      <button type="button" class="ny-card reveal" style="background:var(--orange);color:var(--ink)" data-lang="fr-FR" data-say="Bonne année !">
+      <button type="button" class="ny-card reveal" style="background:#e8a06a;color:var(--ink)" data-say="Bonne année !">
         <span class="ny-lang">프랑스어 · 프랑스</span>
         <span class="ny-phrase" style="display:block">Bonne année !</span>
         <span class="ny-pron">본 아네</span>
         <span class="ny-tap">눌러서 듣고 따라 하기</span></button>
-      <button type="button" class="ny-card reveal d1" style="background:var(--purple);color:#fff" data-lang="de-DE" data-say="Frohes neues Jahr!">
+      <button type="button" class="ny-card reveal d1" style="background:#75579f;color:#fff" data-lang="de-DE" data-say="Frohes neues Jahr!">
         <span class="ny-lang">독일어 · 독일</span>
         <span class="ny-phrase" style="display:block">Frohes neues Jahr!</span>
         <span class="ny-pron">프로에스 노이에스 야르</span>
         <span class="ny-tap">눌러서 듣고 따라 하기</span></button>
-      <button type="button" class="ny-card reveal d2" style="background:var(--teal)" data-lang="ru-RU" data-say="С Новым годом!">
+      <button type="button" class="ny-card reveal d2" style="background:#6fae9f" data-lang="ru-RU" data-say="С Новым годом!">
         <span class="ny-lang">러시아어 · 러시아</span>
         <span class="ny-phrase" style="display:block">С Новым годом!</span>
         <span class="ny-pron">스 노븸 고돔</span>
         <span class="ny-tap">눌러서 듣고 따라 하기</span></button>
       <button type="button" class="ny-card reveal d3" id="nyParty" style="background:#fff">
         <span class="ny-lang">모모와 함께</span>
-        <span class="ny-phrase" style="display:block;color:#d6006d">2027년에도 매일 만나요!</span>
+        <span class="ny-phrase" style="display:block;color:#b83a68">2027년에도 매일 만나요!</span>
         <span class="ny-pron">하루 한마디, 일곱 나라 말로</span>
         <span class="ny-tap">눌러서 축하 폭죽 터뜨리기</span></button>
     </div>
@@ -2881,7 +3020,7 @@ var WORD_ARCHIVE = [
 ];
 
 var COUNTRIES = [
-  {name:"미국", lang:"영어", hello:"HELLO!", color:"#d6006d", city:"워싱턴 D.C. · 뉴욕", tz:"America/New_York",
+  {name:"미국", lang:"영어", hello:"HELLO!", color:"#b83a68", city:"워싱턴 D.C. · 뉴욕", tz:"America/New_York",
    capital:"워싱턴 D.C.", currency:"미국 달러 (USD, $)", flight:"인천–뉴욕 약 14시간",
    geo:"북아메리카에 있는 큰 나라예요. 50개 주로 이뤄져 있어요. 동쪽에는 뉴욕과 워싱턴, 서쪽에는 로스앤젤레스와 샌프란시스코가 있어요. 가운데에는 넓은 평원이 있고, 그랜드캐니언 같은 큰 자연도 있어요.",
    spots:["뉴욕 자유의 여신상","타임스스퀘어","그랜드캐니언","하와이","라스베이거스"],
@@ -2901,7 +3040,7 @@ var COUNTRIES = [
    tel:"+81-70-2153-5454", telHref:"tel:+817021535454", telNote:"휴일·평일 18시 이후 긴급전화",
    mainTel:"대표전화 +81-3-3452-7611", mainHref:"tel:+81334527611",
    link:"https://overseas.mofa.go.kr/jp-ko/index.do"},
-  {name:"중국", lang:"중국어", hello:"你好!", color:"#0077a8", city:"베이징", tz:"Asia/Shanghai",
+  {name:"중국", lang:"중국어", hello:"你好!", color:"#1f6f8b", city:"베이징", tz:"Asia/Shanghai",
    capital:"베이징", currency:"중국 위안 (CNY, ¥)", flight:"인천–베이징 약 2시간",
    geo:"동아시아에 있는 아주 큰 나라예요. 서쪽에는 높은 땅과 사막이 있고, 동쪽에는 넓고 평평한 땅과 바닷가 도시가 많아요. 한국보다 1시간 느려요.",
    spots:["만리장성","베이징 자금성","상하이 와이탄","장자제","시안 병마용"],
@@ -2911,7 +3050,7 @@ var COUNTRIES = [
    tel:"+86-186-1173-0089", telHref:"tel:+8618611730089", telNote:"긴급 사건·사고 24시간",
    mainTel:"대표전화(근무시간) +86-10-8531-0700", mainHref:"tel:+861085310700",
    link:"https://overseas.mofa.go.kr/cn-ko/index.do"},
-  {name:"스페인", lang:"스페인어", hello:"¡HOLA!", color:"#4d7c00", city:"마드리드", tz:"Europe/Madrid",
+  {name:"스페인", lang:"스페인어", hello:"¡HOLA!", color:"#56713a", city:"마드리드", tz:"Europe/Madrid",
    capital:"마드리드", currency:"유로 (EUR, €)", flight:"인천–마드리드 약 14시간",
    geo:"유럽 남서쪽 이베리아반도에 있는 나라예요. 지중해와 대서양에 모두 닿아 있어요. 햇살이 강하고, 지역마다 음식과 축제가 달라요.",
    spots:["바르셀로나 사그라다 파밀리아","마드리드 프라도 미술관","그라나다 알람브라","세비야 대성당"],
@@ -2923,7 +3062,7 @@ var COUNTRIES = [
    link:"https://overseas.mofa.go.kr/es-ko/index.do",
    link2:"https://overseas.mofa.go.kr/es-ko/wpge/m_8084/contents.do",
    link2Label:"주스페인 대사관 주소·연락처 →"},
-  {name:"프랑스", lang:"프랑스어", hello:"BONJOUR!", color:"#c24e00", city:"파리", tz:"Europe/Paris",
+  {name:"프랑스", lang:"프랑스어", hello:"BONJOUR!", color:"#b3552d", city:"파리", tz:"Europe/Paris",
    capital:"파리", currency:"유로 (EUR, €)", flight:"인천–파리 약 14시간",
    geo:"서유럽에 있는 나라예요. 북쪽에는 넓고 평평한 땅이 있고, 남쪽에는 지중해 바닷가와 알프스산맥이 있어요. 파리에서 기차로 여행하기 편해요.",
    spots:["파리 에펠탑","루브르 박물관","몽생미셸","니스 코트다쥐르","베르사유 궁전"],
@@ -2933,7 +3072,7 @@ var COUNTRIES = [
    tel:"+33-6-8028-5396", telHref:"tel:+33680285396", telNote:"밤·휴일 긴급 상황",
    mainTel:"대표전화(근무시간 09:30~18:00) +33-1-4753-0101", mainHref:"tel:+33147530101",
    link:"https://overseas.mofa.go.kr/fr-ko/index.do"},
-  {name:"독일", lang:"독일어", hello:"HALLO!", color:"#7b2ff7", city:"베를린", tz:"Europe/Berlin",
+  {name:"독일", lang:"독일어", hello:"HALLO!", color:"#6d4c9f", city:"베를린", tz:"Europe/Berlin",
    capital:"베를린", currency:"유로 (EUR, €)", flight:"인천–프랑크푸르트 약 13시간 30분",
    geo:"유럽 가운데에 있는 나라예요. 북쪽에는 넓고 평평한 땅과 바다가 있고, 남쪽에는 알프스산맥이 있어요. 도시마다 느낌이 달라서 기차로 돌아보기 좋아요.",
    spots:["베를린 브란덴부르크문","뮌헨 마리엔광장","노이슈반슈타인성","하이델베르크","쾰른 대성당"],
@@ -2943,7 +3082,7 @@ var COUNTRIES = [
    tel:"+49-173-407-6943", telHref:"tel:+491734076943", telNote:"대사관 긴급전화 (밤·주말)",
    mainTel:"대표전화(근무시간) +49-30-260-650", mainHref:"tel:+4930260650",
    link:"https://overseas.mofa.go.kr/de-ko/index.do"},
-  {name:"러시아", lang:"러시아어", hello:"ПРИВЕТ!", color:"#00775f", city:"모스크바", tz:"Europe/Moscow",
+  {name:"러시아", lang:"러시아어", hello:"ПРИВЕТ!", color:"#2e7268", city:"모스크바", tz:"Europe/Moscow",
    capital:"모스크바", currency:"러시아 루블 (RUB, ₽)", flight:"직항 운항 여부 출발 전 확인 필요",
    geo:"세계에서 가장 넓은 나라예요. 유럽에서 아시아까지 이어져 있어요. 모스크바는 한국보다 6시간 느려요.",
    spots:["모스크바 붉은광장·성 바실리 대성당","상트페테르부르크 에르미타주","바이칼호"],
@@ -3585,7 +3724,7 @@ function updateProgressMsg(){
 
 function burst(x, y){
   var icons = ["★","♥","✦","●","▲"];
-  var colors = ["#ff2e88","#ffd400","#00c2ff","#8ee000","#7b2ff7","#ff6b00"];
+  var colors = ["#c2436f","#f2c94c","#4aa8c7","#9ab84a","#6d4c9f","#e07b39"];
   for (var i = 0; i < 26; i++){
     var s = document.createElement("span");
     s.className = "burst";
@@ -4424,7 +4563,7 @@ COUNTRIES.forEach(function(c, i){
     '<div class="what" style="margin-top:11px">공식 안내에 적힌 ' + c.telNote + "</div>" +
     '<a class="tel tel-link" href="' + c.telHref + '" aria-label="' + c.embassy + " " + c.telNote + " " + c.tel + ' 전화 걸기">' + c.tel + "</a>" +
     '<span class="unify-note">밤·휴일에 급하면 먼저 영사안전콜센터 ' +
-      '<a href="tel:+82232100404" style="color:#c81e1e">+82-2-3210-0404</a> ' +
+      '<a href="tel:+82232100404" style="color:#a03a30">+82-2-3210-0404</a> ' +
       "(2026-10-19부터 이 번호 하나로)</span>" +
     '<span class="local">현지 신고 ' + c.local.split(" (")[0] + "</span>" +
     '<a class="home-link" href="' + c.link + '" target="_blank" rel="noopener" ' +
