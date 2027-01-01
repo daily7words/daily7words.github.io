@@ -2295,6 +2295,53 @@
   @media (max-width:640px){
     .cg{padding:15px 15px 13px}
   }
+
+  /* ════════════════════════════════════════════════════════════
+     오타·문장 간격·문단 줄맞춤 검증 + 법적 안내 칸 맞춤 (2027-01-02)
+     · 문장(.sent)을 덩어리로 띄우지 않고 자연스럽게 이어 붙여
+       줄 끝 빈틈과 들쭉날쭉한 오른쪽 끝을 없앴어요.
+     · 법적 안내 여섯 칸은 높이를 똑같이 맞추고, 긴 저작권·출처는
+       칸 안에서 스크롤해 읽어요. 제목은 위에 고정돼요.
+     ════════════════════════════════════════════════════════════ */
+  .sent{display:inline}
+  section p,section li{text-wrap:pretty;word-break:keep-all;overflow-wrap:break-word}
+  .sec-sub{line-height:1.68}
+  .legal-card p,.legal-card li{line-height:1.68}
+  .legal-card p{margin:0 0 12px}
+  .legal-card li{margin-bottom:7px}
+  .legal-card li:last-child{margin-bottom:0}
+
+  .legal-grid{align-items:stretch}
+  .legal-card{display:flex;flex-direction:column;height:480px;overflow:hidden}
+  .legal-card:hover{transform:none}
+  .legal-card h3{flex:none;display:flex;align-items:center;justify-content:space-between;
+    gap:10px;line-height:1.35}
+  .legal-scroll-hint{flex:none;font-size:12px;font-weight:900;line-height:1.4;
+    background:#efeae2;border:2px solid var(--ink);border-radius:999px;padding:3px 10px;
+    white-space:nowrap}
+  .legal-body{flex:1 1 auto;min-height:0;overflow-y:auto;overscroll-behavior:contain;
+    scrollbar-gutter:stable;padding-right:10px;
+    scrollbar-width:thin;scrollbar-color:#8a7f6d #efeae2}
+  .legal-body::-webkit-scrollbar{width:9px}
+  .legal-body::-webkit-scrollbar-track{background:#efeae2;border:1.5px solid var(--ink)}
+  .legal-body::-webkit-scrollbar-thumb{background:#8a7f6d;border:1.5px solid var(--ink)}
+  .legal-body:focus-visible{outline:3px solid #5c554b;outline-offset:2px}
+
+  /* 다른 카드 격자도 칸 높이 맞춤 유지 */
+  .news-grid,.cards,.ny-grid,.clock-grid,.fx-grid,.sos-grid,.chan-grid,
+  .steps,.stats,.contents-grid,.dial-steps{align-items:stretch}
+  .news-card,.card,.ny-card,.clock,.fx-card,.sos-card,.chan,.step,.stat,.cg{
+    height:100%}
+
+  @media (max-width:640px){
+    /* 폰에서는 한 칸씩 쌓이므로 짧은 칸은 자연 높이로 두고,
+       긴 저작권·출처 칸만 스크롤로 길이를 맞춰요 */
+    .legal-card{height:auto}
+    .legal-body{overflow:visible;padding-right:0;scrollbar-gutter:auto}
+    .legal-card.copyright{height:460px}
+    .legal-card.copyright .legal-body{overflow-y:auto;padding-right:10px;
+      scrollbar-gutter:stable}
+  }
 </style>
 </head>
 <body>
@@ -2370,7 +2417,7 @@
         </button>
         <a class="ai-tag" href="#legal">AI로 만든 모모 그림·목소리</a>
         <span class="momo-name-tag">2027년생 붉은 양띠 <b>모모</b></span>
-        <span class="momo-tap-tag" aria-hidden="true">모모를 눌러보세요!</span>
+        <span class="momo-tap-tag" aria-hidden="true">모모를 눌러 보세요!</span>
       </div>
     </div>
   </div>
@@ -2448,7 +2495,7 @@
     <div class="cards" id="cards"></div>
     <div class="progress">
       <div class="dots" id="dots" aria-hidden="true"></div>
-      <span class="msg" id="progressMsg" role="status">아직 0 / 7 — 첫 카드를 눌러보세요</span>
+      <span class="msg" id="progressMsg" role="status">아직 0 / 7 — 첫 카드를 눌러 보세요</span>
     </div>
   </div>
 </section>
@@ -2569,7 +2616,7 @@
         <p><span class="sent">해외에서 생긴 <span class="keep">사건·사고</span>를 받아 주고, 급할 때 통역(<span class="keep">영어·중국어·일본어 ·</span> <span class="keep">프랑스어·스페인어·러시아어</span> 등)도 해 줘요.</span> <span class="sent">급할 때 해외로 돈을 보내는 도움도 받을 수 있어요.</span></p>
         <p><span class="sent"><b>무료로 전화하는 법:</b> 스마트폰 <span class="keep">앱스토어·플레이스토어</span>에서 <b>‘영사안전콜센터 무료전화’ 앱</b>을 설치하면 와이파이 같은 인터넷으로 통화료 없이 전화할 수 있어요.</span> <span class="sent">위 전화번호로 바로 걸면 <span class="keep">통화료가 나올 수 있어요.</span></span> <span class="sent">출발 전에 앱을 <span class="keep">미리 설치해 두세요.</span></span></p>
         <p class="sos-source"><span class="keep">출처: 외교부 공지</span> 「대사관 긴급 연락을 영사안전콜센터로 모은다는 <span class="keep">안내」 ·</span>
-        <span class="keep">확인한 날 2027-01-01 ·</span>
+        <span class="keep">확인한 날 2027년 1월 1일 ·</span>
         <a href="https://overseas.mofa.go.kr/ch-ko/brd/m_8037/view.do?seq=1347309" target="_blank" rel="noopener">외교부 공식 공지 보기 →</a></p>
       </div>
       <button class="copy-btn" id="copySos" type="button">번호 복사하기</button>
@@ -2923,42 +2970,54 @@
     <div class="legal-grid">
       <article class="legal-card reveal">
         <h3>AI 표시</h3>
+        <div class="legal-body" tabindex="0" role="region" aria-label="AI 표시 내용, 스크롤해서 읽기">
         <p><span class="sent">마스코트 <b>모모의 그림과 목소리</b>, 모모 인사 멜로디 작곡·제작, 일부 안내 글은 <b>인공지능(AI)으로 만들거나 AI의 도움을 받아</b> 만들었어요.</span> <span class="sent">모모는 실제 사람이 아니에요.</span></p>
         <p><span class="sent">단어·발음·여행 정보는 공식 자료를 확인해서 정리해요. 그래도 AI로 만든 것이라 틀린 내용이 있을 수 있어요.</span> <span class="sent">중요한 일정과 안전 정보는 출발 전에 외교부나 대사관 같은 공식 자료에서 한 번 더 확인해 주세요.</span></p>
+        </div>
       </article>
-      <article class="legal-card reveal d1">
-        <h3>저작권 · 출처</h3>
+      <article class="legal-card copyright reveal d1">
+        <h3><span>저작권 · 출처</span><span class="legal-scroll-hint" aria-hidden="true">스크롤해서 읽기 ↓</span></h3>
+        <div class="legal-body" tabindex="0" role="region" aria-label="저작권 · 출처 내용, 스크롤해서 읽기">
         <p><span class="sent">모모 캐릭터와 그림, 이 페이지의 글과 짜임새에 대한 권리는 <b>하루 7개국어 daily7words</b>에 있어요.</span> <span class="sent">허락 없이 베끼거나 다시 올리거나, 돈을 벌려고 쓰지 말아 주세요.</span></p>
         <p><span class="sent"><b>모모 인사 멜로디 안내:</b> 홈페이지에 들어오면 모모의 환영 인사 뒤에 <b>7개국어를 상징하는 일곱 음</b>으로 만든 <b>짧은 모모 인사 멜로디</b>가 한 번 재생돼요.</span> <span class="sent">마림바와 오르골을 닮은 맑은 소리에 부드러운 피아노 반주를 얹어, <b>AI와 컴퓨터 프로그램으로 이 페이지를 위해 직접 작곡·제작한 원곡</b>이에요.</span> <span class="sent">실제 연주를 녹음한 것이 아니라 악기 소리를 본떠 전자적으로 만든 음원이에요.</span> <span class="sent">기존 애니메이션 주제곡이나 다른 작품의 음악을 가져다 쓴 것이 아니고, 특정 작곡가·가수·연주단의 곡을 베낀 것도 아니에요.</span> <span class="sent">이 곡과 음원에 대한 권리는 <b>하루 7개국어 daily7words</b>에 있으니, 허락 없이 음원을 따로 내려받아 다시 올리거나 돈을 벌려고 쓰지 말아 주세요.</span> <span class="sent">홈페이지에 들어오면 <b>모모가 목소리로 환영 인사를 하고, 이어서 인사 멜로디가 자동으로 재생</b>되도록 해 두었어요.</span> <span class="sent">브라우저가 소리 자동 재생을 막으면 모모 입장 화면이 뜨고, 화면을 한 번 누르면 바로 인사해요.</span> <span class="sent">아래 재생 바에서 멈추거나 다시 들을 수 있어요.</span></p>
         <p><span class="sent">보내 주신 질문은 게시판과 채널에 올리는 데 필요한 범위에서만 써요.</span> <span class="sent">다른 사람이 쓴 글을 그대로 복사해서 질문으로 보내지 말아 주세요.</span></p>
         <ul>
           <li>날씨: Open-Meteo (연결이 안 되면 wttr.in) — 수도 기준 지금 날씨와 오늘부터 모레까지 예보</li>
           <li>환율: ExchangeRate-API, currency-api (하루에 한 번 바뀌는 기준 환율)</li>
-          <li>여행·긴급 정보: 외교부 해외안전여행, 각국 대한민국 대사관 공식 홈페이지 (확인한 날 2027-01-01)</li>
+          <li>여행·긴급 정보: 외교부 해외안전여행, 각국 대한민국 대사관 공식 홈페이지 (확인한 날 2027년 1월 1일)</li>
           <li>각 나라 시간: 쓰는 기기의 시간을 기준으로 저절로 계산해요 (서머타임도 맞춰요)</li>
           <li>모모 인사 멜로디: 7개국어를 상징하는 일곱 음의 짧은 원곡 · 마림바·오르골을 닮은 소리와 피아노 반주 · AI·컴퓨터로 작곡·제작 (하루 7개국어 daily7words)</li>
         </ul>
+        </div>
       </article>
       <article class="legal-card reveal d2">
         <h3>개인정보 안내</h3>
+        <div class="legal-body" tabindex="0" role="region" aria-label="개인정보 안내 내용, 스크롤해서 읽기">
         <p><span class="sent">이 페이지는 질문을 <b>어디에도 저장하지 않아요.</b></span> <span class="sent">질문 창에서 만든 글을 복사해서 인스타그램·스레드·페이스북 같은 편한 채널로 직접 보내 주세요.</span> <span class="sent">그 채널에 보낸 내용은 각 채널이 정한 개인정보 규칙을 따라요.</span></p>
         <p><span class="sent">닉네임은 적지 않아도 돼요.</span> <span class="sent"><b>실명·전화번호·주소·여권번호</b> 같은 개인정보는 질문에 적지 마세요.</span> <span class="sent">다른 사람의 개인정보가 들어간 질문은 올리지 않거나, 그 부분을 지우고 올릴 수 있어요.</span></p>
         <p><span class="sent">이 페이지는 <b>쿠키를 쓰지 않고, 방문자를 따라다니며 기록하지 않아요.</b></span> <span class="sent">다만 날씨와 환율을 불러올 때 외부 날씨·환율 서비스에 접속하므로, 그 과정에서 접속 주소(IP) 같은 기술 정보가 그 서비스에 전달될 수 있어요.</span> <span class="sent">이 페이지에 적힌 전화번호는 외교부와 대사관이 공개한 <b>대표·긴급 전화번호뿐</b>이에요. 개인 전화번호는 없어요.</span></p>
+        </div>
       </article>
       <article class="legal-card reveal d3">
         <h3>질문 게시 · 삭제 안내</h3>
+        <div class="legal-body" tabindex="0" role="region" aria-label="질문 게시 · 삭제 안내 내용, 스크롤해서 읽기">
         <p><span class="sent">질문을 보내면 <b>닉네임과 질문·답변이 게시판과 채널에 공개될 수 있다는 것</b>에 동의하신 것으로 봐요.</span> <span class="sent">공개를 원하지 않으면 질문 끝에 <b>‘게시판 공개 원하지 않음’</b>이라고 적어 주세요.</span></p>
         <p><span class="sent">내 질문을 <b>고치거나 지우고 싶으면</b> 질문을 보낸 채널로 닉네임과 질문 내용을 알려 주세요.</span> <span class="sent">본인인지 확인한 뒤 게시판에서 지워 드릴게요.</span> <span class="sent">욕설, 남을 헐뜯는 말, 광고, 개인정보가 들어간 질문은 올리지 않을 수 있어요.</span> <span class="sent">만 14세 미만 어린이는 보호자의 허락을 받고 질문을 보내 주세요.</span></p>
+        </div>
       </article>
       <article class="legal-card reveal d1">
         <h3>정보 이용 안내</h3>
+        <div class="legal-body" tabindex="0" role="region" aria-label="정보 이용 안내 내용, 스크롤해서 읽기">
         <p><span class="sent">여행·입국·긴급 연락처와 날씨·환율 정보는 <b>공부하고 준비하는 데 참고하시라고</b> 정리한 것이에요.</span> <span class="sent">법률·의료·금융 조언이 아니에요.</span> <span class="sent">규정과 번호, 날씨와 환율은 바뀔 수 있으니, 여행을 떠나기 전과 돈을 바꾸기 전에는 외교부·대사관·은행과 현지 기상청 같은 공식 자료에서 한 번 더 확인해 주세요. 날씨 예보는 수도 기준이라 같은 나라 안에서도 지역마다 다를 수 있어요.</span></p>
         <p><span class="sent">급한 일이 생기면 이 페이지보다 <b>현지 긴급번호와 영사안전콜센터</b>에 먼저 연락하세요.</span> <span class="sent">밖으로 나가는 링크를 누르면 각 사이트의 규칙을 따라요.</span></p>
+        </div>
       </article>
       <article class="legal-card reveal d2">
         <h3>권리 침해 신고 · 상표</h3>
+        <div class="legal-body" tabindex="0" role="region" aria-label="권리 침해 신고 · 상표 내용, 스크롤해서 읽기">
         <p><span class="sent">이 페이지의 글이나 그림이 내 권리를 침해한다고 생각하시면, <a href="#channels" style="font-weight:900">채널</a>로 어느 부분인지 알려 주세요.</span> <span class="sent">확인한 뒤 고치거나 지울게요.</span></p>
         <p><span class="sent">인스타그램·유튜브 같은 이름은 <b>각 회사의 상표</b>예요.</span> <span class="sent">이 페이지는 그 회사들과 제휴한 것이 아니고, 채널 링크는 운영자 본인의 채널로 가는 길이에요.</span> <span class="sent">돈을 받고 하는 광고나 협찬이 생기면, 광고라고 분명히 표시할게요.</span></p>
+        </div>
       </article>
     </div>
   </div>
@@ -2973,7 +3032,7 @@
     <span class="keep">마스코트 2027년생 붉은 양띠 모모</span></span><br>
     <span class="sent"><span class="keep">매일 한마디,</span> <span class="keep">일곱 나라 말로</span> 모모와 함께 공부하고 외국 이야기도 나눠요.</span><br>
     <span class="sent"><span class="keep">여행·긴급 정보</span>는 외교부 해외안전여행과 각국 대한민국 대사관
-    공식 홈페이지<span class="keep">(overseas.mofa.go.kr)</span>에서 가져왔어요. <span class="keep">확인한 날: 2027-01-01</span></span><br>
+    공식 홈페이지<span class="keep">(overseas.mofa.go.kr)</span>에서 가져왔어요. <span class="keep">확인한 날: 2027년 1월 1일</span></span><br>
     <span class="sent"><span class="keep">© 2027 하루 7개국어 daily7words.</span> <span class="keep">모모 그림·목소리는 AI로 만들었어요.</span> <a href="#legal" style="font-weight:900">법적 안내 보기</a></span></p>
   </div>
 </footer>
@@ -3740,7 +3799,7 @@ function updateProgressMsg(){
     msgEl.textContent = "★ 7 / 7 — " + dateLabel(currentEntry.date) + " 단어 " +
       (relativeLabel(currentEntry.date) === "오늘" ? "학습 완료! 내일 또 만나요" : "복습 완료! 잘했어요");
   else if (n === 0)
-    msgEl.textContent = "아직 0 / 7 — " + dateLabel(currentEntry.date) + " 첫 카드를 눌러보세요";
+    msgEl.textContent = "아직 0 / 7 — " + dateLabel(currentEntry.date) + " 첫 카드를 눌러 보세요";
   else
     msgEl.textContent = n + " / 7 — " + (7 - n) + "개 남았어요. 조금만 더 힘내요!";
 }
@@ -4141,7 +4200,7 @@ function wxTip(w){
   if (w.feels <= -10) tips.push("매우 추워요. 두꺼운 외투·장갑·목도리가 필요해요");
   else if (w.feels <= 0) tips.push("추워요. 따뜻한 외투를 입으세요");
   else if (w.feels >= 30) tips.push("더워요. 물을 자주 마시고 그늘에서 쉬세요");
-  else if (w.feels >= 25 && w.humidity >= 80) tips.push("후덥지근해요. 통풍이 잘되는 옷이 좋아요");
+  else if (w.feels >= 25 && w.humidity >= 80) tips.push("후텁지근해요. 통풍이 잘되는 옷이 좋아요");
   if (today.uv >= 6) tips.push("자외선이 강해요. 선크림과 모자를 챙기세요");
   if (w.humidity <= 30 && tips.length < 2) tips.push("건조해요. 물을 마시고 보습에 신경 쓰세요");
   if (!tips.length) tips.push("산책하기 좋은 날씨예요. 가벼운 겉옷이면 충분해요");
@@ -4549,14 +4608,14 @@ function showCountry(i){
           "<p>① 현지 긴급번호로 신고: <b>" + c.local + "</b></p>" +
           '<p class="call-first">② 외교부 영사안전콜센터 (365일 24시간)<br>' +
             '<a class="tel" href="tel:+82232100404">+82-2-3210-0404</a></p>' +
-          '<p class="unify-note">2026-10-19부터 대사관이 일하지 않는 시간의 긴급 연락은 영사안전콜센터 ' +
+          '<p class="unify-note">2026년 10월 19일부터 대사관이 일하지 않는 시간의 긴급 연락은 영사안전콜센터 ' +
             "한곳으로 모였어요. 먼저 위 번호로 연락하면 상담해 주는 직원이 대사관 직원과 연결해 줘요. " +
             "‘영사안전콜센터 무료전화’ 앱을 설치하면 와이파이 같은 인터넷으로 무료로 전화할 수 있어요.</p>" +
           "<p>" + c.mainTel.split(" +")[0] + '<br><a class="tel" href="' + c.mainHref + '">+' +
             c.mainTel.split(" +")[1] + "</a></p>" +
           "<p>공식 안내에 적힌 " + c.telNote + '<br><a class="tel" href="' + c.telHref + '">' + c.tel + "</a></p>" +
           '<p style="font-size:13px;opacity:.92">출처: 외교부·' + c.embassy +
-            " 공식 홈페이지(overseas.mofa.go.kr) · 확인한 날 2027-01-01</p>" +
+            " 공식 홈페이지(overseas.mofa.go.kr) · 확인한 날 2027년 1월 1일</p>" +
           '<div class="links">' +
             '<a href="' + c.link + '" target="_blank" rel="noopener">대사관 공식 홈페이지 →</a>' +
             (c.link2 ? '<a href="' + c.link2 + '" target="_blank" rel="noopener">' + c.link2Label + "</a>" : "") +
@@ -4587,7 +4646,7 @@ COUNTRIES.forEach(function(c, i){
     '<a class="tel tel-link" href="' + c.telHref + '" aria-label="' + c.embassy + " " + c.telNote + " " + c.tel + ' 전화 걸기">' + c.tel + "</a>" +
     '<span class="unify-note">밤·휴일에 급하면 먼저 영사안전콜센터 ' +
       '<a href="tel:+82232100404" style="color:#a03a30">+82-2-3210-0404</a> ' +
-      "(2026-10-19부터 이 번호 하나로)</span>" +
+      "(2026년 10월 19일부터 이 번호 하나로)</span>" +
     '<span class="local">현지 신고 ' + c.local.split(" (")[0] + "</span>" +
     '<a class="home-link" href="' + c.link + '" target="_blank" rel="noopener" ' +
       'aria-label="' + c.embassy + ' 공식 홈페이지 열기">대사관 공식 홈페이지 →</a>' +
@@ -4678,7 +4737,7 @@ var FUN_Q = [
  {c:"프랑스", q:"에펠탑은 더운 여름날 어떻게 될까요?",
   opts:["키가 조금 커져요","키가 조금 작아져요","색이 바뀌어요"], why:"철이 열을 받아 늘어나서 여름에는 키가 약 15cm까지 커질 수 있어요."},
  {c:"프랑스", q:"세계에서 관람객이 가장 많은 박물관은 어디일까요?",
-  opts:["루브르 박물관","대영 박물관","메트로폴리탄 미술관"], why:"파리의 루브르 박물관에 모나리자가 있어요."},
+  opts:["루브르 박물관","대영박물관","메트로폴리탄 미술관"], why:"파리의 루브르 박물관에 모나리자가 있어요."},
  {c:"프랑스", q:"프랑스 본토의 모양을 닮았다고 부르는 별명은 무엇일까요?",
   opts:["육각형","별 모양","장화 모양"], why:"프랑스 사람들은 자기 나라 모양을 ‘렉사고날(육각형)’이라고 불러요. 장화 모양은 이탈리아예요."},
  {c:"프랑스", q:"프랑스에서 치즈 종류는 몇 가지쯤 될까요?",
@@ -4694,11 +4753,11 @@ var FUN_Q = [
  {c:"러시아", q:"러시아에는 시간대가 몇 개 있을까요?",
   opts:["11개","5개","24개"], why:"세계에서 가장 넓은 나라라 시간대가 11개예요. 동쪽이 아침일 때 서쪽은 아직 밤일 수 있어요."},
  {c:"러시아", q:"세계에서 가장 깊은 호수는 어디일까요?",
-  opts:["바이칼호","카스피해","오대호"], why:"바이칼호는 지구에서 얼지 않은 민물의 약 5분의 1을 품고 있어요."},
+  opts:["바이칼호","카스피해","오대호"], why:"바이칼호는 지구 표면에 있는 민물의 약 5분의 1을 품고 있어요."},
  {c:"러시아", q:"모스크바에서 블라디보스토크까지 달리는 시베리아 횡단열차의 길이는 약 몇 km일까요?",
   opts:["약 9,288km","약 928km","약 92,880km"], why:"약 9,288km로, 끝까지 타면 일주일 가까이 걸려요."},
  {c:"러시아", q:"인형 속에 작은 인형이 계속 나오는 러시아 인형의 이름은 무엇일까요?",
-  opts:["마트료시카","바르비","다루마"], why:"마트료시카는 인형을 열면 그 안에 더 작은 인형이 나와요."},
+  opts:["마트료시카","바비","다루마"], why:"마트료시카는 인형을 열면 그 안에 더 작은 인형이 나와요."},
  {c:"한국", q:"한국 민요 ‘아리랑’은 유네스코에 어떻게 올랐을까요?",
   opts:["인류무형문화유산","세계자연유산","세계기록유산"], why:"아리랑은 2012년에 유네스코 인류무형문화유산 대표목록에 올랐어요."},
  {c:"한국", q:"한글을 만든 임금은 누구일까요?",
@@ -4996,7 +5055,7 @@ document.getElementById("nyCopy").addEventListener("click", function(){
     }).join("\n");
   function done(){ btn.textContent = "✓ 복사됐어요 — 붙여넣어 친구에게 보내세요";
     setTimeout(function(){ btn.textContent = "새해 인사 7개국어 복사하기"; }, 2600); }
-  function fail(){ btn.textContent = "복사가 안 됐어요 — 카드를 눌러 듣고 직접 적어보세요";
+  function fail(){ btn.textContent = "복사가 안 됐어요 — 카드를 눌러 듣고 직접 적어 보세요";
     setTimeout(function(){ btn.textContent = "새해 인사 7개국어 복사하기"; }, 3200); }
   if (navigator.clipboard && navigator.clipboard.writeText)
     navigator.clipboard.writeText(text).then(done).catch(fail);
