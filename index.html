@@ -5709,6 +5709,190 @@
     #wallpaper .wp-free{font-size:15px;padding:7px 13px}
   }
 
+  /* ════════════════════════════════════════════════════════════
+     전체 중앙 배치 + 안내글 간격 맞춤 (2027-01-02)
+     · 퀴즈 · 세계 소식 · 시간·날씨 · 환율 · 모모 정보(여행·
+       긴급·국가) · 모모 선물(소개·배경화면·주인장·소통·질문과
+       답변·채널·법적 안내)까지, 모든 하위 메뉴에 똑같이 적용해요.
+     · 제목은 화면 가운데, 그 밑 안내글은 줄간격·글자 간격을
+       한 기준으로 맞춰 가운데에 놓아요.
+     · 좁은 칸(퀴즈 상자 등)과 버튼 줄·안내 띠도 가운데로 모아요.
+       긴 본문(소식 카드·법적 안내 등)은 읽기 쉽게 왼쪽을 유지해요.
+     ════════════════════════════════════════════════════════════ */
+
+  /* 제목 가운데 (sec-head가 flex라 text-align만으로는 안 움직여요) */
+  main>section .sec-head{justify-content:center;text-align:center}
+  main>section .sec-head h2{text-align:center;margin-left:auto;
+    margin-right:auto}
+
+  /* 제목 밑 안내글: 모든 메뉴 같은 줄간격·글자 간격으로 가운데 */
+  main>section .sec-sub,
+  #today .sec-sub,#learn .sec-sub,#quiz .sec-sub,#newyear .sec-sub,
+  #news .sec-sub,#clocks .sec-sub,#fx .sec-sub,
+  #travel .sec-sub,#sos .sec-sub,#anthem .sec-sub,
+  #momo .sec-sub,#wallpaper .sec-sub,#ask .sec-sub,#qa .sec-sub,
+  #channels .sec-sub,#legal .sec-sub{
+    text-align:center;margin:12px auto 26px;max-width:46em;
+    line-height:1.78;letter-spacing:-.008em;word-spacing:.015em;
+    word-break:keep-all;text-wrap:balance}
+
+  /* ── 퀴즈: 상자와 안쪽 전부 가운데 ── */
+  #quiz .quiz-box{margin-left:auto;margin-right:auto;text-align:center}
+  #quiz .quiz-top{justify-content:center}
+  #quiz .quiz-q,#quiz .quiz-pron{text-align:center;
+    line-height:1.65;letter-spacing:-.006em;word-break:keep-all;
+    text-wrap:balance}
+  #quiz .quiz-word{text-align:center}
+  #quiz .quiz-listen{display:inline-flex;align-items:center;
+    margin-left:auto;margin-right:auto}
+  #quiz .quiz-opts{justify-content:center}
+  #quiz .quiz-opts .opt,#quiz .quiz-opts.fun .opt{text-align:center}
+  #quiz .quiz-foot{justify-content:center;text-align:center}
+  #quiz .quiz-score{margin-left:0}
+  #quiz .quiz-result{text-align:center;line-height:1.65;
+    letter-spacing:-.006em}
+
+  /* ── 오늘의 세계 소식 ── */
+  #news .word-side{text-align:center;align-items:center}
+  #news .word-date-badge{align-self:center}
+  #news .word-date-big,#news .word-date-sub,#news .cal-note{
+    text-align:center;line-height:1.72;letter-spacing:-.006em}
+  #news .word-jump{justify-content:center}
+  #news .word-how{text-align:center;line-height:1.72;
+    letter-spacing:-.006em}
+  #news .news-date-bar{justify-content:center;text-align:center}
+  #news .news-card .nc-top{justify-content:center}
+  #news .news-card h3{text-align:center}
+  #news .news-card .nc-src{text-align:center}
+  #news .share-row{justify-content:center;text-align:center}
+  #news .news-note{text-align:center;line-height:1.78;
+    letter-spacing:-.006em;word-break:keep-all;text-wrap:balance}
+
+  /* ── 시간·날씨 ── */
+  #clocks .wx-guide span{justify-content:center;text-align:center;
+    line-height:1.55;letter-spacing:-.006em}
+  #clocks .wx-summary{text-align:center;line-height:1.75;
+    letter-spacing:-.006em}
+  #clocks .wx-status{justify-content:center;text-align:center}
+  #clocks .wx-status-text{text-align:center;line-height:1.75;
+    letter-spacing:-.006em}
+
+  /* ── 환율 ── */
+  #fx .fx-bar{justify-content:center;text-align:center}
+  #fx .fx-status{text-align:center;line-height:1.78;
+    letter-spacing:-.006em;word-break:keep-all;text-wrap:balance}
+
+  /* ── 모모 정보: 여행 소식 ── */
+  #travel .tabs{justify-content:center}
+  #travel .country-top{justify-content:center;text-align:center}
+  #travel .country-top .now{margin-left:0;margin-right:0;
+    text-align:center}
+  #travel .fine{text-align:center;line-height:1.75;
+    letter-spacing:-.006em;word-break:keep-all;text-wrap:balance;
+    max-width:58em;margin-left:auto;margin-right:auto}
+
+  /* ── 모모 정보: 긴급 연락처 ── */
+  #sos .sos-main{justify-content:center;text-align:center}
+  #sos .sos-main p{margin-left:auto;margin-right:auto;
+    line-height:1.75;letter-spacing:-.006em}
+  #sos .sos-main .copy-btn{margin-left:auto;margin-right:auto}
+  #sos .dial-title,#sos .dial-sub,#sos .dial-label,
+  #sos .dial-note h4{text-align:center}
+  #sos .dial-sub,#sos .sos-grid-sub{
+    line-height:1.78;letter-spacing:-.006em;word-break:keep-all;
+    text-wrap:balance;margin-left:auto;margin-right:auto}
+  #sos .sos-grid-head{text-align:center}
+  #sos .sos-grid-sub{text-align:center;max-width:52em}
+  #sos .dial-chip{text-align:center;align-items:center}
+
+  /* ── 모모 정보: 국가 듣기 ── */
+  #anthem .anthem-kr{text-align:center}
+  #anthem .anthem-kr .kr-top{justify-content:center}
+  #anthem .anthem-kr .anthem-story{margin-left:auto;
+    margin-right:auto;line-height:1.78;letter-spacing:-.006em}
+  #anthem .anthem-card{text-align:center;align-items:center}
+  #anthem .anthem-card .a-country{justify-content:center}
+  #anthem .anthem-card .a-read{align-self:center}
+  #anthem .anthem-card .anthem-play{width:100%}
+  #anthem .anthem-all{text-align:center;align-items:center}
+  #anthem .anthem-note{text-align:center;line-height:1.78;
+    letter-spacing:-.006em;word-break:keep-all;text-wrap:balance;
+    max-width:52em;margin-left:auto;margin-right:auto}
+
+  /* ── 모모 선물: 모모 소개 ── */
+  #momo .momo-card{text-align:center}
+  #momo .momo-card .who{justify-content:center;text-align:center}
+  #momo .momo-card p{text-align:center;line-height:1.78;
+    letter-spacing:-.006em;word-break:keep-all;text-wrap:balance}
+  #momo .profile .pf{text-align:center;align-items:center}
+  #momo .momo-photo figcaption{justify-content:center;
+    text-align:center}
+
+  /* ── 모모 선물: 배경화면 ── */
+  #wallpaper .wp-grid{margin-left:auto;margin-right:auto}
+  #wallpaper .wp-card .wp-body{text-align:center;align-items:center}
+  #wallpaper .wp-note{text-align:center;line-height:1.78;
+    letter-spacing:-.006em;word-break:keep-all;text-wrap:balance;
+    margin-left:auto;margin-right:auto}
+
+  /* ── 모모 선물: 주인장 ── */
+  #owner .owner-grid>div:last-child{text-align:center}
+  #owner .owner-name{text-align:center}
+  #owner .owner-grid p{text-align:center;line-height:1.78;
+    letter-spacing:-.006em;word-break:keep-all;text-wrap:balance}
+  #owner .cta-row{justify-content:center}
+  #owner .kakao-note{text-align:center;line-height:1.75;
+    letter-spacing:-.006em;word-break:keep-all;text-wrap:balance}
+
+  /* ── 모모 선물: 소통 · 질문과 답변 ── */
+  #ask .ask-chips{justify-content:center}
+  #ask .ask-actions{justify-content:center}
+  #ask .ask-status,#ask .ask-emergency{text-align:center;
+    line-height:1.75;letter-spacing:-.006em;word-break:keep-all;
+    text-wrap:balance}
+  #ask .ask-how h3,#ask .ask-examples h3{text-align:center}
+  #ask .ask-examples>p{text-align:center;line-height:1.72;
+    letter-spacing:-.006em}
+  #qa .qa-tools{justify-content:center}
+  #qa .qa-count,#qa .qa-note{text-align:center;line-height:1.75;
+    letter-spacing:-.006em;word-break:keep-all;text-wrap:balance;
+    margin-left:auto;margin-right:auto}
+  #qa .qa-note{max-width:52em}
+
+  /* ── 모모 선물: 채널 · 법적 안내 ── */
+  #channels .chan{align-items:center;text-align:center}
+  #channels .chan .go{align-self:center}
+  #channels .chan.k8{align-items:center;text-align:center}
+  #legal .legal-card h3{justify-content:center;text-align:center}
+
+  /* ── 나머지 하위 메뉴도 같은 기준 ── */
+  #today .word-side{text-align:center;align-items:center}
+  #today .word-date-badge{align-self:center}
+  #today .word-date-big,#today .word-date-sub,#today .cal-note{
+    text-align:center;line-height:1.72;letter-spacing:-.006em}
+  #today .word-jump{justify-content:center}
+  #today .word-how{text-align:center;line-height:1.72;
+    letter-spacing:-.006em}
+  #today .share-row{justify-content:center;text-align:center}
+  #learn .step{text-align:center}
+  #learn .step p{line-height:1.75;letter-spacing:-.006em;
+    word-break:keep-all;text-wrap:balance}
+  #newyear .ny-hero{justify-content:center;text-align:center}
+  #newyear .ny-actions{justify-content:center}
+
+  /* 핸드폰: 안내글 간격을 화면 폭에 맞게 조금 조여요 */
+  @media (max-width:767px){
+    main>section .sec-sub,
+    #today .sec-sub,#learn .sec-sub,#quiz .sec-sub,#newyear .sec-sub,
+    #news .sec-sub,#clocks .sec-sub,#fx .sec-sub,
+    #travel .sec-sub,#sos .sec-sub,#anthem .sec-sub,
+    #momo .sec-sub,#wallpaper .sec-sub,#ask .sec-sub,#qa .sec-sub,
+    #channels .sec-sub,#legal .sec-sub{
+      margin:10px auto 20px;line-height:1.72;letter-spacing:-.01em}
+    #quiz .quiz-foot{gap:10px 12px}
+    #owner .kakao-note{text-align:center}
+  }
+
 </style>
 </head>
 <body>
