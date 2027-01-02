@@ -2395,6 +2395,40 @@
   @media (prefers-reduced-motion:reduce){
     .vc-num.pop{animation:none}
   }
+
+  /* ── 환율 국기·나라별 색 (시간·날씨 카드와 같은 방식) ── */
+  .fx-card{position:relative;overflow:hidden;isolation:isolate}
+  #fx .fx-card{border-top:12px solid var(--fx-accent,var(--ink))}
+  .fx-card:hover{box-shadow:5px 6px 0 var(--fx-accent,var(--ink))}
+  .fx-card>*:not(.flag-bg){position:relative;z-index:1}
+  .fx-card .flag-bg{top:auto;bottom:-24px;right:-34px;width:182px;opacity:.17;
+    outline:2px solid rgba(17,17,17,.16);outline-offset:-2px}
+  .fx-card.k-krw .flag-bg{opacity:.24;outline-color:rgba(255,255,255,.25)}
+  .flag-bg-multi{display:flex}
+  .flag-bg-multi>span{flex:1 1 0;min-width:0;overflow:hidden}
+  .fx-card .fx-top{flex-wrap:wrap;row-gap:8px}
+  .fx-name-wrap{display:flex;align-items:center;gap:9px;flex-wrap:wrap;min-width:0}
+  .fx-flags{display:inline-flex;gap:5px;flex:none}
+  .fx-card .flag-chip{border-color:var(--ink);box-shadow:2.5px 2.5px 0 var(--ink)}
+  .fx-card .flag-chip.mini{width:30px;height:20px;border-width:2px;box-shadow:2px 2px 0 var(--ink)}
+  .fx-card.k-krw .flag-chip{border-color:#fff;box-shadow:2.5px 2.5px 0 rgba(0,0,0,.5)}
+  .fx-card .fx-name{background:var(--fx-accent,var(--ink));color:#fff}
+  .fx-card.k-krw .fx-name{background:var(--yellow);color:var(--ink)}
+  .fx-card .fx-code{color:var(--fx-accent,var(--ink))}
+  .fx-card.k-krw .fx-code{color:var(--yellow)}
+  .fx-card .fx-rate .unit{color:var(--fx-accent,var(--ink))}
+  .fx-card.k-krw .fx-rate .unit{color:var(--yellow)}
+  .fx-card .fx-conv{border-top:2px dashed var(--fx-accent,rgba(17,17,17,.3))}
+  .fx-card.k-krw .fx-conv{border-top-color:rgba(255,255,255,.45)}
+  .fx-card .fx-conv .eq{color:var(--fx-accent,var(--pink))}
+  .fx-card.k-krw .fx-conv .eq{color:var(--yellow)}
+  @media (max-width:640px){
+    .fx-card .flag-bg{width:128px;right:-36px;bottom:-16px;opacity:.15}
+    .fx-card.k-krw .flag-bg{opacity:.2}
+    .fx-card .flag-chip{width:32px;height:22px}
+    .fx-card .flag-chip.mini{width:26px;height:18px}
+    .fx-name-wrap{gap:7px}
+  }
 </style>
 </head>
 <body>
@@ -2660,7 +2694,7 @@
 <section class="fx-sec" id="fx">
   <div class="wrap">
     <div class="sec-head reveal"><h2>각 나라 돈 <span class="hl">환율</span></h2></div>
-    <p class="sec-sub reveal d1">일곱 나라 돈을 <b>우리나라 돈(원)</b>으로 바꾸면 얼마인지 보여 줘요. 프랑스·독일·스페인은 같은 유로를 써요.</p>
+    <p class="sec-sub reveal d1">일곱 나라 돈을 <b>우리나라 돈(원)</b>으로 바꾸면 얼마인지 보여 줘요. 프랑스·독일·스페인은 같은 유로를 써요. 카드마다 <b>배경 국기와 작은 국기, 나라별 색</b>으로 구분해 보세요.</p>
     <div class="fx-bar reveal d1">
       <label for="fxAmount">바꿔 볼 금액</label>
       <span class="fx-amount"><input id="fxAmount" type="number" inputmode="numeric"
@@ -4757,13 +4791,27 @@ setInterval(function(){ if (!document.hidden) wxLoad(); }, 30 * 60 * 1000);
    1차: ExchangeRate-API open endpoint (하루 1회 갱신)
    2~4차: currency-api (jsDelivr · Fastly · pages.dev 미러) — 앞이 실패하면 차례로 대체
    모두 실패하면 마지막으로 확인한 값(아래 FX_FALLBACK)으로 계속 보여줘요. */
+/* flags: 카드 배경 국기 + 이름 옆 작은 국기 / accent: 나라별 색 (유로는 세 나라 국기를 나란히) */
 var FX_DEFS = [
-  {code:"USD", name:"미국 · 달러",   unit:1,   unitLabel:"1달러",  where:"미국",                 cls:"k-usd", dec:2, word:"달러"},
-  {code:"JPY", name:"일본 · 엔",     unit:100, unitLabel:"100엔",  where:"일본",                 cls:"k-jpy", dec:0, word:"엔"},
-  {code:"CNY", name:"중국 · 위안",   unit:1,   unitLabel:"1위안",  where:"중국",                 cls:"k-cny", dec:2, word:"위안"},
-  {code:"EUR", name:"유로",          unit:1,   unitLabel:"1유로",  where:"프랑스 · 독일 · 스페인", cls:"k-eur", dec:2, word:"유로"},
-  {code:"RUB", name:"러시아 · 루블", unit:1,   unitLabel:"1루블",  where:"러시아",               cls:"k-rub", dec:2, word:"루블"}
+  {code:"USD", name:"미국 · 달러",   unit:1,   unitLabel:"1달러",  where:"미국",                 cls:"k-usd", dec:2, word:"달러", flags:["미국"],                       accent:"#3c3b6e"},
+  {code:"JPY", name:"일본 · 엔",     unit:100, unitLabel:"100엔",  where:"일본",                 cls:"k-jpy", dec:0, word:"엔",   flags:["일본"],                       accent:"#bc002d"},
+  {code:"CNY", name:"중국 · 위안",   unit:1,   unitLabel:"1위안",  where:"중국",                 cls:"k-cny", dec:2, word:"위안", flags:["중국"],                       accent:"#d92b0f"},
+  {code:"EUR", name:"유로",          unit:1,   unitLabel:"1유로",  where:"프랑스 · 독일 · 스페인", cls:"k-eur", dec:2, word:"유로", flags:["프랑스","독일","스페인"],     accent:"#6d4c9f"},
+  {code:"RUB", name:"러시아 · 루블", unit:1,   unitLabel:"1루블",  where:"러시아",               cls:"k-rub", dec:2, word:"루블", flags:["러시아"],                     accent:"#0039a6"}
 ];
+function fxFlagBg(flags){
+  if (flags.length === 1)
+    return '<span class="flag-bg" aria-hidden="true">' + (FLAG_SVG[flags[0]] || "") + '</span>';
+  return '<span class="flag-bg flag-bg-multi" aria-hidden="true">' +
+    flags.map(function(f){ return '<span>' + (FLAG_SVG[f] || "") + '</span>'; }).join("") + '</span>';
+}
+function fxFlagChips(flags){
+  var mini = flags.length > 1;
+  return '<span class="fx-flags">' + flags.map(function(f){
+    return '<span class="flag-chip' + (mini ? " mini" : "") + '" role="img" aria-label="' +
+      f + ' 국기">' + (FLAG_SVG[f] || "") + '</span>';
+  }).join("") + '</span>';
+}
 var fxGrid = document.getElementById("fxGrid");
 var fxStatus = document.getElementById("fxStatus");
 var fxAmountEl = document.getElementById("fxAmount");
@@ -4779,8 +4827,11 @@ var fxCardEls = FX_DEFS.map(function(d, i){
   var el = document.createElement("div");
   el.className = "fx-card reveal " + d.cls;
   el.style.animationDelay = (i * 0.05) + "s";
+  el.style.setProperty("--fx-accent", d.accent);
   el.innerHTML =
-    '<div class="fx-top"><span class="fx-name">' + d.name + '</span>' +
+    fxFlagBg(d.flags) +
+    '<div class="fx-top"><span class="fx-name-wrap">' + fxFlagChips(d.flags) +
+    '<span class="fx-name">' + d.name + '</span></span>' +
     '<span class="fx-code">' + d.code + "</span></div>" +
     '<div class="fx-rate">—</div>' +
     '<div class="fx-base">' + d.unitLabel + " 기준 · " + d.where + "</div>" +
@@ -4790,8 +4841,11 @@ var fxCardEls = FX_DEFS.map(function(d, i){
 });
 var fxKrwCard = document.createElement("div");
 fxKrwCard.className = "fx-card reveal k-krw";
+fxKrwCard.style.setProperty("--fx-accent", "#f2c94c");
 fxKrwCard.innerHTML =
-  '<div class="fx-top"><span class="fx-name">대한민국 · 원</span>' +
+  fxFlagBg(["대한민국"]) +
+  '<div class="fx-top"><span class="fx-name-wrap">' + fxFlagChips(["대한민국"]) +
+  '<span class="fx-name">대한민국 · 원</span></span>' +
   '<span class="fx-code">KRW ₩</span></div>' +
   '<div class="fx-rate" id="fxKrwRate">10,000<span class="unit">원</span></div>' +
   '<div class="fx-base">모든 환율의 기준이에요</div>' +
