@@ -2977,6 +2977,75 @@
     body{padding-bottom:0}
     section{break-inside:avoid-page}
   }
+
+  /* ════════════════════════════════════════════════════════════
+     전체 재점검 (2027-01-02) — WCAG 2.2 AA 최신 기법 반영
+     · 2.4.11 포커스 가려지지 않음: 아래 고정 재생 바만큼
+       scroll-padding-bottom을 줘서 탭 이동 시 포커스가
+       재생 바·모모 버튼 아래로 숨지 않게 했어요.
+     · 1.4.3 대비 4.5:1: 하늘색 배경 위 보조 글자를 진하게.
+     · 1.4.1 색만으로 구분 금지: 나라 색 칸마다 나라 이름·국기·
+       버튼 이름을 함께 둬요 (애국가 칸 포함).
+     · 나라 노래 칸도 단어·시간 칸처럼 나라 색 전체 바탕 +
+       흰 글씨로 통일했어요. 여덟 나라 색 모두 흰 글씨와
+       5.4:1 이상이라 16px 본문도 또렷해요.
+     ════════════════════════════════════════════════════════════ */
+  html{scroll-padding-bottom:124px}
+  @media (max-width:640px){html{scroll-padding-bottom:236px}}
+  @media (max-height:500px) and (max-width:940px){
+    html{scroll-padding-bottom:118px}}
+  :where(a,button,input,textarea,select,[tabindex]){
+    scroll-margin-bottom:124px}
+  @media (max-width:640px){
+    :where(a,button,input,textarea,select,[tabindex]){
+      scroll-margin-bottom:236px}}
+
+  /* 하늘색(뉴스·환율) 배경 위 보조 글자: 4.26:1 → 6.94:1 */
+  #news .sec-sub,#fx .sec-sub{color:var(--ink)}
+
+  /* ── 나라 노래: 애국가 포함 여덟 칸 모두 나라 색 전체 바탕 ── */
+  .anthem-kr{background:var(--c-kr);color:#fff;
+    box-shadow:8px 8px 0 var(--yellow)}
+  .anthem-kr .flag-chip{border-color:#fff;box-shadow:3.5px 3.5px 0 var(--ink)}
+  .anthem-kr .kr-badge{background:#fff;color:var(--c-kr)}
+  .anthem-kr .anthem-line,.anthem-kr .anthem-story{color:#fff}
+  .anthem-kr .flag-bg{opacity:.13}
+  .anthem-kr .anthem-play{background:#fff;color:var(--c-kr)}
+  .anthem-card{background:var(--anthem-accent,var(--pink-dark));color:#fff;
+    border-top:3.5px solid var(--ink);
+    box-shadow:6px 6px 0 rgba(255,255,255,.35)}
+  .anthem-card:hover{box-shadow:8px 9px 0 var(--yellow)}
+  .anthem-card .flag-chip{border-color:#fff;box-shadow:2.5px 2.5px 0 var(--ink)}
+  .anthem-card .flag-bg{opacity:.12}
+  .anthem-card .a-country,.anthem-card .a-title{color:#fff}
+  .anthem-card .a-read{display:inline-block;align-self:flex-start;
+    background:rgba(0,0,0,.3);color:#fff;padding:2px 10px;margin-top:5px}
+  .anthem-card .a-line,.anthem-card .a-story{color:#fff}
+  .anthem-play{background:#fff;color:var(--anthem-accent,var(--pink-dark))}
+  .anthem-play:hover{background:var(--yellow);color:var(--ink)}
+  .anthem-card.playing,.anthem-kr.playing{
+    outline:4px solid var(--yellow);outline-offset:3px;
+    box-shadow:8px 8px 0 var(--yellow)}
+  .anthem-all{background:var(--yellow);color:var(--ink)}
+  .anthem-all .a-title,.anthem-all .a-story{color:var(--ink)}
+  .anthem-all .anthem-play{background:var(--ink);color:var(--yellow)}
+  .anthem-all .anthem-play:hover{background:var(--pink-dark);color:#fff}
+
+  /* 혼자 서 있는 링크도 손가락으로 누르기 쉽게 44px */
+  .sos-source a,.ask-emergency a,.dial-note .dial-tel{
+    display:inline-flex;align-items:center;min-height:44px;
+    padding:4px 6px;vertical-align:middle}
+
+  /* 대비를 더 높여 달라는 기기 설정 존중 */
+  @media (prefers-contrast:more){
+    :root{--ink-soft:#111111;--ink-faint:#2b2723}
+    .flag-bg{display:none}
+    .anthem-card .a-read{background:#111111}
+  }
+  @media (forced-colors:active){
+    .anthem-kr{border:2px solid CanvasText}
+    .anthem-card .a-read{border:1px solid CanvasText}
+  }
 </style>
 </head>
 <body>
@@ -3334,7 +3403,7 @@
     <p class="sec-sub reveal d1">나라마다 나라를 대표하는 노래, <b>국가(國歌)</b>가 있어요.
     대한민국 애국가부터 일곱 나라의 국가까지, 버튼을 누르면 <b>피아노 소리로 첫 소절 멜로디</b>를 들려줘요.
     다시 누르면 멈춰요.</p>
-    <div class="anthem-kr reveal d1" id="anthemKr"></div>
+    <article class="anthem-kr reveal d1" id="anthemKr"></article>
     <div class="anthem-grid" id="anthemGrid"></div>
     <p class="anthem-note reveal">멜로디는 악보를 보고 피아노 소리로 새로 연주한 거예요. 나라마다 첫 소절만 들려주니,
     마음에 드는 나라 노래는 제목을 검색해서 전체를 들어 보세요. 스페인은 공식 가사가 없어서 연주로만 불러요.</p>
@@ -4105,11 +4174,19 @@ var welcomeState = "pending"; /* pending · playing · done · silent */
 var gateShown = false;
 var gatePrevFocus = null;
 var welcomeAutoBlocked = false;
+function setGateInert(on){
+  document.querySelectorAll("body > *:not(#welcomeGate):not(script):not(audio)")
+    .forEach(function(el){
+      if (on) el.setAttribute("inert", "");
+      else el.removeAttribute("inert");
+    });
+}
 function showWelcomeGate(){
   if (welcomeState !== "pending" || gateShown) return;
   gateShown = true;
   gatePrevFocus = document.activeElement;
   welcomeGate.hidden = false;
+  setGateInert(true);
   document.body.classList.add("gate-open");
   playerStatus.textContent = "모모가 인사하려고 기다려요 · 화면을 눌러 주세요";
   var btn = document.getElementById("welcomeStart");
@@ -4118,6 +4195,7 @@ function showWelcomeGate(){
 function hideWelcomeGate(){
   if (!gateShown) return;
   gateShown = false;
+  setGateInert(false);
   if (welcomeGate.contains(document.activeElement)){
     if (gatePrevFocus && gatePrevFocus !== document.body &&
         document.contains(gatePrevFocus))
@@ -6471,7 +6549,7 @@ if ("IntersectionObserver" in window){
           navLinks[k].removeAttribute("aria-current");
         });
         navLinks[en.target.id].classList.add("on");
-        navLinks[en.target.id].setAttribute("aria-current", "true");
+        navLinks[en.target.id].setAttribute("aria-current", "location");
       }
     });
   }, {rootMargin:"-35% 0px -55% 0px"});
@@ -6791,17 +6869,18 @@ function anthemToggle(a, btn, card){
     anthemToggle(kr, this, krBox);
   });
   ANTHEMS.slice(1).forEach(function(a, i){
-    var card = document.createElement("div");
+    var card = document.createElement("article");
     card.className = "anthem-card reveal" + (i % 4 ? " d" + (i % 4) : "");
     card.style.setProperty("--anthem-accent", a.accent);
     var aLang = {"미국":"en","일본":"ja","중국":"zh","스페인":"es",
       "프랑스":"fr","독일":"de","러시아":"ru"}[a.country] || "ko";
+    var lineLang = a.country === "스페인" ? "ko" : aLang;
     card.innerHTML =
       flagBgHtml(a.country) +
       '<div class="a-country">' + flagChipHtml(a.country) + "<span>" + a.country + "</span></div>" +
       '<h3 class="a-title" lang="' + aLang + '">' + a.title + "</h3>" +
       '<div class="a-read">' + a.read + "</div>" +
-      '<p class="a-line" lang="' + aLang + '">“' + a.line + '”</p>' +
+      '<p class="a-line" lang="' + lineLang + '">“' + a.line + '”</p>' +
       '<p class="a-story">' + a.story + "</p>" +
       '<button type="button" class="anthem-play" aria-pressed="false" aria-label="' +
       a.country + " 국가 " + a.title + ' 첫 소절 멜로디 듣기">▶ 국가 듣기</button>';
@@ -6811,7 +6890,7 @@ function anthemToggle(a, btn, card){
     grid.appendChild(card);
   });
   /* 여덟 나라 전부 이어 듣기 */
-  var all = document.createElement("div");
+  var all = document.createElement("article");
   all.className = "anthem-card anthem-all reveal d3";
   all.style.setProperty("--anthem-accent", "#111111");
   all.innerHTML =
